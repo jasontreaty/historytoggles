@@ -22,7 +22,18 @@
 		"WitherBossMixin",
 		"FallingBlockEntityMixin",
 		"ArmorSlotMixin",
-		"TntBlockMixin"
+		"TntBlockMixin",
+		"CarvedPumpkinBlockMixin",
+		"HopperBlockEntityMixin",
+		"MushroomBlockMixin",
+		"EnderDragonMixin",
+		"SilverfishMergeWithStoneGoalMixin",
+		"SilverfishWakeUpFriendsGoalMixin",
+		"SugarCaneBlockMixin",
+		"AbstractArrowMixin",
+		"FarmlandBlockMixin",
+		"InfestedBlockMixin",
+		"EntitySpawnReasonMixin"
 	],
 	"injectors": { "defaultRequire": 1 }
 }

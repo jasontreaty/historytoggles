@@ -88,5 +88,15 @@
  "mc-1860": "The wiki page doesn't say how this dupe worked.",
  "mc-1647": "Planned for a later batch.",
  "mc-1745": "Planned for the movement batch.",
- "mc-1612": "Planned for the movement batch."
+ "mc-1612": "Planned for the movement batch.",
+ "mc-6265": "Furnace fuel is now an item property set when the game starts, so it can't change per world.",
+ "mc-1680": "Drops come from loot tables; planned for a loot-table pass.",
+ "mc-1769": "Only changes what the client draws; planned for a client pass.",
+ "mc-1524": "Hitbox sizes are fixed per mob type when the game starts.",
+ "mc-5506": "Villager trades were rebuilt in 1.14 and again in 26.1.",
+ "mc-5653": "Villager trades were rebuilt in 1.14 and again in 26.1.",
+ "mc-7432": "Zombie sieges were rewritten; the old failure can't be reproduced.",
+ "mc-7488": "Zombie sieges were rewritten; the old failure can't be reproduced.",
+ "mc-78": "Village code was replaced in 1.14.",
+ "mc-50974": "Snapshot-only minecart physics that were never in a release."
 }

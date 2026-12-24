@@ -40,9 +40,31 @@ public final class Toggles {
 	public static final String EXPLODED_TNT_DROPS = "mc-647";
 	public static final String WITHER_BREAKS_PORTALS = "mc-1243";
 
+	// Batch 3: 1.5 to 1.8.
+	public static final String GOLEMS_KEEP_BODY = "mc-5729";
+	public static final String HOPPERS_ANY_SLOT = "mc-5748";
+	public static final String HUGE_MUSHROOMS_ALWAYS = "mc-8389";
+	public static final String DRAGON_IGNORES_GRIEFING = "mc-250";
+	public static final String SILVERFISH_IGNORE_GRIEFING = "mc-7134";
+	public static final String SUGAR_CANE_NO_WATER = "mc-30615";
+	public static final String ARROWS_NEVER_DESPAWN = "mc-31577";
+	public static final String ITEMS_TRAMPLE_FARMLAND = "mc-44370";
+	public static final String TWO_SILVERFISH = "mc-31081";
+	public static final String SPAWNERS_IGNORE_LIGHT = "mc-57831";
+
 	static final Map<String, String> DESCRIPTIONS = new LinkedHashMap<>();
 
 	static {
+		DESCRIPTIONS.put(GOLEMS_KEEP_BODY, "Building an iron golem, snow golem or wither only uses up the pumpkin or skulls, so the body blocks stay, as before 13w01b.");
+		DESCRIPTIONS.put(HOPPERS_ANY_SLOT, "Hoppers can put any item into any slot of a container, as before 13w01b.");
+		DESCRIPTIONS.put(HUGE_MUSHROOMS_ALWAYS, "Bone meal always grows a mushroom into a huge mushroom, as before 13w05a.");
+		DESCRIPTIONS.put(DRAGON_IGNORES_GRIEFING, "The ender dragon breaks blocks even with mobGriefing off, as before 1.5.1.");
+		DESCRIPTIONS.put(SILVERFISH_IGNORE_GRIEFING, "Silverfish break and hide in blocks even with mobGriefing off, as before 13w17a.");
+		DESCRIPTIONS.put(SUGAR_CANE_NO_WATER, "Sugar cane can be planted and stay without water next to it, as before 13w37a.");
+		DESCRIPTIONS.put(ARROWS_NEVER_DESPAWN, "Arrows you can't pick up, like Infinity and skeleton arrows, never despawn, as before 13w42a.");
+		DESCRIPTIONS.put(ITEMS_TRAMPLE_FARMLAND, "Dropped items falling on farmland can trample it, as before 14w02c.");
+		DESCRIPTIONS.put(TWO_SILVERFISH, "Breaking an infested block releases two silverfish, as before 14w04a.");
+		DESCRIPTIONS.put(SPAWNERS_IGNORE_LIGHT, "Monsters from spawners ignore light level, as before 14w28b.");
 		DESCRIPTIONS.put(CHESTS_EAT_ITEMS, "Opening a chest in Survival uses up one of the item in your hand, as before Alpha 1.2.6.");
 		DESCRIPTIONS.put(LADDERS_ANY_PART, "You can climb a ladder or vine touching your head, not just your feet, as before Beta 1.5.");
 		DESCRIPTIONS.put(CONTAINERS_KEEP_ITEMS, "Broken furnaces, smokers, blast furnaces, dispensers and droppers don't drop what's inside them, as before Beta 1.6.");
