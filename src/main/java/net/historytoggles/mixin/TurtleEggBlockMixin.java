@@ -29,4 +29,11 @@ public abstract class TurtleEggBlockMixin {
 			cir.setReturnValue(true);
 		}
 	}
+
+	@Inject(method = "onSand", at = @At("HEAD"), cancellable = true)
+	private static void historytoggles$onlySand(net.minecraft.world.level.BlockGetter level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
+		if (level.getBlockState(pos.below()).is(net.minecraft.world.level.block.Blocks.RED_SAND) && WorldToggles.isOld(Toggles.TURTLE_EGGS_ONLY_ON_SAND)) {
+			cir.setReturnValue(false);
+		}
+	}
 }

@@ -51,7 +51,8 @@
     "MinecartTNTMixin",
     "SpawnEggItemMixin",
     "AbstractCowMixin",
-    "SpreadingSnowyBlockMixin"
+    "SpreadingSnowyBlockMixin",
+    "SmallFireballMixin"
   ],
   "injectors": {
     "defaultRequire": 1

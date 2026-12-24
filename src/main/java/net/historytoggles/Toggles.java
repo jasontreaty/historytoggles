@@ -60,6 +60,10 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String TNT_LIGHTING_FREE = "mc-17935";
+	public static final String FIRE_CHARGES_DONT_LIGHT_TNT = "mc-9275";
+	public static final String FIREBALL_FIRE_IGNORES_GRIEFING = "mc-9664";
+	public static final String TURTLE_EGGS_ONLY_ON_SAND = "mc-185616";
 	public static final String MOBS_TRAMPLE_DESPITE_GRIEFING = "mc-256";
 	public static final String MILK_BABY_COWS = "mc-63370";
 	public static final String GRASS_LIVES_UNDERWATER = "mc-130137";
@@ -102,6 +106,10 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(TNT_LIGHTING_FREE, "Lighting TNT doesn't use up flint and steel durability, as before 13w25a (1.6).");
+		DESCRIPTIONS.put(FIRE_CHARGES_DONT_LIGHT_TNT, "Clicking TNT with a fire charge doesn't light it directly, as before 14w31a (1.8).");
+		DESCRIPTIONS.put(FIREBALL_FIRE_IGNORES_GRIEFING, "Blaze fireballs start fires even with mobGriefing off, as before 14w31a (1.8).");
+		DESCRIPTIONS.put(TURTLE_EGGS_ONLY_ON_SAND, "Turtle eggs only hatch on regular sand, not red sand, as before 1.16.");
 		DESCRIPTIONS.put(MOBS_TRAMPLE_DESPITE_GRIEFING, "Mobs trample farmland even with mobGriefing off, as in the 12w49a snapshot (1.4.6).");
 		DESCRIPTIONS.put(MILK_BABY_COWS, "Baby cows can be milked, as before 1.8.");
 		DESCRIPTIONS.put(GRASS_LIVES_UNDERWATER, "Grass and mycelium don't turn to dirt underwater, as before 20w12a (1.16).");

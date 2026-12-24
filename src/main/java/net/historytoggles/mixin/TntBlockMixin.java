@@ -23,4 +23,20 @@ public abstract class TntBlockMixin {
 			ci.cancel();
 		}
 	}
+
+	@Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
+	private void historytoggles$noFireChargeLighting(ItemStack stack, net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level,
+			BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit,
+			org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.world.InteractionResult> cir) {
+		if (stack.is(Items.FIRE_CHARGE) && WorldToggles.isOld(Toggles.FIRE_CHARGES_DONT_LIGHT_TNT)) {
+			cir.setReturnValue(net.minecraft.world.InteractionResult.TRY_WITH_EMPTY_HAND);
+		}
+	}
+
+	@org.spongepowered.asm.mixin.injection.Redirect(method = "useItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;)V"))
+	private void historytoggles$freeLighting(ItemStack stack, int amount, net.minecraft.world.entity.LivingEntity user, net.minecraft.world.entity.EquipmentSlot slot) {
+		if (!WorldToggles.isOld(Toggles.TNT_LIGHTING_FREE)) {
+			stack.hurtAndBreak(amount, user, slot);
+		}
+	}
 }
