@@ -26,6 +26,8 @@ public abstract class BlockStateBaseMixin {
 			cir.setReturnValue(true);
 		} else if (block == Blocks.MOVING_PISTON && WorldToggles.isOld(Toggles.MOVING_BLOCK_SPAWNS)) {
 			cir.setReturnValue(true);
+		} else if (block == Blocks.MAGMA_BLOCK && WorldToggles.isOld(Toggles.MAGMA_SPAWNS)) {
+			cir.setReturnValue(true);
 		}
 	}
 }

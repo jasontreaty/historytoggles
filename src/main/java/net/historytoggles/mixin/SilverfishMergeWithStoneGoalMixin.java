@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public abstract class SilverfishMergeWithStoneGoalMixin {
 	@Redirect(method = "canUse", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/gamerules/GameRules;get(Lnet/minecraft/world/level/gamerules/GameRule;)Ljava/lang/Object;"))
 	private Object historytoggles$ignoreGriefing(GameRules rules, GameRule<?> rule) {
-		if (rule == GameRules.MOB_GRIEFING && WorldToggles.isOld(Toggles.SILVERFISH_IGNORE_GRIEFING)) {
+		if (rule == GameRules.MOB_GRIEFING && (WorldToggles.isOld(Toggles.SILVERFISH_IGNORE_GRIEFING) || WorldToggles.isOld(Toggles.SILVERFISH_ENTER_BLOCKS))) {
 			return Boolean.TRUE;
 		}
 		return rules.get(rule);

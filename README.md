@@ -5,7 +5,7 @@ A Fabric mod for Minecraft 26.4.1 that brings back fixed bugs and exploits from 
 ## Install
 
 1. Install Fabric Loader (0.20.1 or newer) and Fabric API for 26.4.1.
-2. Download [`download/historytoggles-0.5.0.jar`](download/historytoggles-0.5.0.jar) (open it, then use the download button). Earlier builds are kept in the same folder.
+2. Download [`download/historytoggles-0.6.0.jar`](download/historytoggles-0.6.0.jar) (open it, then use the download button). Earlier builds are kept in the same folder.
 3. Put the jar in your `.minecraft/mods` folder.
 
 ## Use
@@ -20,6 +20,19 @@ Each toggle is one fix from Minecraft's history. **On** applies the fix, as in t
 Choices are saved in the world folder as `historytoggles.json` (the list of fixes that are off). Worlds saved by 0.1.0 or 0.2.0 keep the same behavior.
 
 ## Playable changes (turn the fix off to get the old behavior)
+
+Added in 0.6.0 (1.9 to 1.12):
+
+- A dragon egg from every dragon kill
+- Ender dragon breaks End portals and gateways
+- Cactus survives underwater
+- Silverfish hide in blocks with mobGriefing off
+- Explosions don't push Creative players
+- Undead in boats don't burn
+- All hostile mobs spawn on magma blocks
+- Wither breaks structure blocks, structure voids, piston heads and End gateways
+- Pets riding vehicles still teleport to you
+- Ladders and tripwire hooks on any block
 
 Added in 0.5.0 (1.5 to 1.8):
 

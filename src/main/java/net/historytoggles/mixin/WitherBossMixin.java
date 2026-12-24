@@ -18,6 +18,10 @@ public abstract class WitherBossMixin {
 	private static void historytoggles$breakPortals(BlockState state, CallbackInfoReturnable<Boolean> cir) {
 		if ((state.is(Blocks.END_PORTAL_FRAME) || state.is(Blocks.END_PORTAL)) && WorldToggles.isOld(Toggles.WITHER_BREAKS_PORTALS)) {
 			cir.setReturnValue(true);
+		} else if ((state.is(Blocks.STRUCTURE_BLOCK) || state.is(Blocks.STRUCTURE_VOID)) && WorldToggles.isOld(Toggles.WITHER_BREAKS_STRUCTURE_BLOCKS)) {
+			cir.setReturnValue(true);
+		} else if ((state.is(Blocks.PISTON_HEAD) || state.is(Blocks.END_GATEWAY)) && WorldToggles.isOld(Toggles.WITHER_BREAKS_PISTON_HEADS)) {
+			cir.setReturnValue(true);
 		}
 	}
 

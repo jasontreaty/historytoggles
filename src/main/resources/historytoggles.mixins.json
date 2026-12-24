@@ -33,7 +33,14 @@
 		"AbstractArrowMixin",
 		"FarmlandBlockMixin",
 		"InfestedBlockMixin",
-		"EntitySpawnReasonMixin"
+		"EntitySpawnReasonMixin",
+		"EnderDragonFightMixin",
+		"EnderDragonFightAccessor",
+		"CactusBlockMixin",
+		"MobMixin",
+		"TamableAnimalMixin",
+		"LadderBlockMixin",
+		"TripWireHookBlockMixin"
 	],
 	"injectors": { "defaultRequire": 1 }
 }

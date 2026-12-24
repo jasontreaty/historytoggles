@@ -52,9 +52,33 @@ public final class Toggles {
 	public static final String TWO_SILVERFISH = "mc-31081";
 	public static final String SPAWNERS_IGNORE_LIGHT = "mc-57831";
 
+	// Batch 4: 1.9 to 1.12.
+	public static final String DRAGON_EGG_EVERY_KILL = "mc-83702";
+	public static final String DRAGON_BREAKS_PORTALS = "mc-85542";
+	public static final String CACTUS_UNDERWATER = "mc-72368";
+	public static final String SILVERFISH_ENTER_BLOCKS = "mc-80586";
+	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
+	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
+	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String WITHER_BREAKS_STRUCTURE_BLOCKS = "mc-106747";
+	public static final String RIDING_PETS_TELEPORT = "mc-95367";
+	public static final String LADDERS_ANY_BLOCK = "mc-117331";
+	public static final String WITHER_BREAKS_PISTON_HEADS = "mc-113429";
+
 	static final Map<String, String> DESCRIPTIONS = new LinkedHashMap<>();
 
 	static {
+		DESCRIPTIONS.put(DRAGON_EGG_EVERY_KILL, "Every ender dragon kill leaves a dragon egg, not just the first, as before 15w31c.");
+		DESCRIPTIONS.put(DRAGON_BREAKS_PORTALS, "The ender dragon can destroy End portal and End gateway blocks, as before 15w33a.");
+		DESCRIPTIONS.put(CACTUS_UNDERWATER, "Cactus can survive with water above it, as before 15w49a.");
+		DESCRIPTIONS.put(SILVERFISH_ENTER_BLOCKS, "Silverfish hide in blocks even with mobGriefing off, as before 15w51b.");
+		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
+		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
+		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(WITHER_BREAKS_STRUCTURE_BLOCKS, "The wither can break structure blocks and structure voids, as before 16w38a.");
+		DESCRIPTIONS.put(RIDING_PETS_TELEPORT, "Tamed pets riding a minecart or boat still teleport to you, as before 1.12-pre1.");
+		DESCRIPTIONS.put(LADDERS_ANY_BLOCK, "Ladders and tripwire hooks can be placed on any block, as before 1.12-pre3.");
+		DESCRIPTIONS.put(WITHER_BREAKS_PISTON_HEADS, "The wither can break piston heads and End gateways, as before 1.12-pre3.");
 		DESCRIPTIONS.put(GOLEMS_KEEP_BODY, "Building an iron golem, snow golem or wither only uses up the pumpkin or skulls, so the body blocks stay, as before 13w01b.");
 		DESCRIPTIONS.put(HOPPERS_ANY_SLOT, "Hoppers can put any item into any slot of a container, as before 13w01b.");
 		DESCRIPTIONS.put(HUGE_MUSHROOMS_ALWAYS, "Bone meal always grows a mushroom into a huge mushroom, as before 13w05a.");

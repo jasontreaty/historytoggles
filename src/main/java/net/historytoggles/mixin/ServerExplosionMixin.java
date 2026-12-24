@@ -16,6 +16,9 @@ public abstract class ServerExplosionMixin {
 		if (entity instanceof Player && WorldToggles.isOld(Toggles.NO_EXPLOSION_KNOCKBACK)) {
 			return false;
 		}
+		if (entity instanceof Player player && player.isCreative() && WorldToggles.isOld(Toggles.CREATIVE_NO_EXPLOSION_PUSH)) {
+			return false;
+		}
 		return entity.isPushedByExplosions();
 	}
 }

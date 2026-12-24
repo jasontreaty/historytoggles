@@ -98,5 +98,14 @@
  "mc-7432": "Zombie sieges were rewritten; the old failure can't be reproduced.",
  "mc-7488": "Zombie sieges were rewritten; the old failure can't be reproduced.",
  "mc-78": "Village code was replaced in 1.14.",
- "mc-50974": "Snapshot-only minecart physics that were never in a release."
+ "mc-50974": "Snapshot-only minecart physics that were never in a release.",
+ "mc-84155": "World generation from before 1.13 can't be recreated in 26.4.1.",
+ "mc-84753": "World generation from before 1.13 can't be recreated in 26.4.1.",
+ "mc-66557": "Boat physics were rewritten in 1.9 and again later.",
+ "mc-11883": "Villager professions were rebuilt in 1.14.",
+ "mc-83824": "Infinity is now defined in data, set when the game starts.",
+ "mc-44140": "How flammable blocks are is set when the game starts.",
+ "mc-49666": "Villager trades were rebuilt in 1.14 and again in 26.1.",
+ "mc-107410": "Snapshot-only behavior that never reached a release.",
+ "mc-7222": "Bringing back over-stacking risks corrupting saves; left out on purpose."
 }
