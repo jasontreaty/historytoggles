@@ -60,6 +60,10 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String TALL_PLANT_DOUBLE_DROP = "mc-59259";
+	public static final String TALL_FLOWER_DOUBLE_DROP = "mc-62758";
+	public static final String DOUBLE_PLANT_DOUBLE_DROP = "mc-122163";
+	public static final String TALL_GRASS_DOUBLE_DROP = "mc-138453";
 	public static final String MINECART_UNDEAD_DONT_BURN = "mc-143732";
 	public static final String SCAFFOLDING_SPAWNS = "mc-150488";
 	public static final String CHORUS_FLOWER_SPAWNS = "mc-160610";
@@ -87,6 +91,10 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(TALL_PLANT_DOUBLE_DROP, "Tall plants drop twice when the block under them breaks, as before 14w30a (1.8).");
+		DESCRIPTIONS.put(TALL_FLOWER_DOUBLE_DROP, "Tall flowers drop twice when the block under them breaks, as before 1.8.1.");
+		DESCRIPTIONS.put(DOUBLE_PLANT_DOUBLE_DROP, "Double plants drop twice when they pop off, as before 17w47b (1.13).");
+		DESCRIPTIONS.put(TALL_GRASS_DOUBLE_DROP, "Tall grass and large ferns drop twice when they pop off, as before 18w44b (1.14).");
 		DESCRIPTIONS.put(MINECART_UNDEAD_DONT_BURN, "Undead riding minecarts don't burn in daylight, as before 20w45a (1.17).");
 		DESCRIPTIONS.put(SCAFFOLDING_SPAWNS, "Mobs can spawn on scaffolding, as before 22w42a (1.19.3).");
 		DESCRIPTIONS.put(CHORUS_FLOWER_SPAWNS, "Mobs can spawn on chorus flowers, as before 22w42a (1.19.3).");
