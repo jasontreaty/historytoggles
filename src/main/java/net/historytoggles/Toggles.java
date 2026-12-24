@@ -60,6 +60,10 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String UPDATE_SUPPRESSION = "mc-249082";
+	public static final String SUPPRESSION_BLOCK_PLACEMENT = "arbitrary_block_placement_via_suppression";
+	public static final String ITEM_SHADOWING = "item_shadowing";
+	public static final String MOB_ITEM_SHADOWING = "shadow_items_in_a_mob_inventory";
 	public static final String GOLEMS_ON_GLASS_AND_LEAVES = "mc-251650";
 	public static final String ZERO_TICK_FARMS = "mc-113809";
 	public static final String XP_IGNORES_MOB_LOOT_RULE = "mc-8510";
@@ -111,6 +115,10 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(UPDATE_SUPPRESSION, "Update suppression works: block updates run instantly and can overflow, and a player action that overflows is cut off halfway instead of kicking you, as before 22w11a (1.19). A suppressor set off by a tick still crashes the world, as it did then.");
+		DESCRIPTIONS.put(SUPPRESSION_BLOCK_PLACEMENT, "Placing blocks in odd places by cutting off updates works, as before 22w11a (1.19). Turns on update suppression.");
+		DESCRIPTIONS.put(ITEM_SHADOWING, "Item shadowing works: suppressing the update while swapping an item out of a container leaves the same item in two places, as in 1.17. Turns on update suppression.");
+		DESCRIPTIONS.put(MOB_ITEM_SHADOWING, "Shadow items in mob inventories work, as before 22w44a (1.19.3). Turns on update suppression.");
 		DESCRIPTIONS.put(GOLEMS_ON_GLASS_AND_LEAVES, "Village iron golems can spawn on leaves, glass and sea lanterns, as before 1.19-pre1.");
 		DESCRIPTIONS.put(ZERO_TICK_FARMS, "Zero-tick farms work: a scheduled tick also grows sugar cane, cactus, bamboo and chorus flowers, as before 20w12a (1.16).");
 		DESCRIPTIONS.put(XP_IGNORES_MOB_LOOT_RULE, "Mobs still drop XP with doMobLoot off, as before 13w05a (1.5).");
@@ -191,5 +199,11 @@ public final class Toggles {
 	}
 
 	private Toggles() {
+	}
+
+	/** Update suppression is on if it, or anything that relies on it, is switched to its old behavior. */
+	public static boolean suppressionOn() {
+		return WorldToggles.isOld(UPDATE_SUPPRESSION) || WorldToggles.isOld(SUPPRESSION_BLOCK_PLACEMENT)
+			|| WorldToggles.isOld(ITEM_SHADOWING) || WorldToggles.isOld(MOB_ITEM_SHADOWING);
 	}
 }

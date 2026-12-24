@@ -56,7 +56,9 @@
     "FoodOnAStickItemMixin",
     "ServerLevelMixin",
     "ZeroTickMixin",
-    "VillagerMixin"
+    "VillagerMixin",
+    "CollectingNeighborUpdaterMixin",
+    "ServerCommonPacketListenerImplMixin"
   ],
   "injectors": {
     "defaultRequire": 1
