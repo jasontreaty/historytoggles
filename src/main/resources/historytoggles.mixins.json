@@ -46,7 +46,9 @@
     "LlamaMixin",
     "EnchantingTableBlockMixin",
     "CreeperMixin",
-    "DoublePlantBlockMixin"
+    "DoublePlantBlockMixin",
+    "PistonBaseBlockMixin",
+    "MinecartTNTMixin"
   ],
   "injectors": {
     "defaultRequire": 1

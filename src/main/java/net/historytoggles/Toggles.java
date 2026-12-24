@@ -60,6 +60,10 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String PUSHABLE_OBSIDIAN = "mc-88428";
+	public static final String PUSHABLE_REINFORCED_DEEPSLATE = "reinforced_deepslate_movable_by_pistons";
+	public static final String PISTONS_IGNORE_BORDER = "mc-54366";
+	public static final String FLAME_ARROWS_DONT_LIGHT_TNT_CARTS = "mc-8987";
 	public static final String TALL_PLANT_DOUBLE_DROP = "mc-59259";
 	public static final String TALL_FLOWER_DOUBLE_DROP = "mc-62758";
 	public static final String DOUBLE_PLANT_DOUBLE_DROP = "mc-122163";
@@ -91,6 +95,10 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(PUSHABLE_OBSIDIAN, "Pistons can push obsidian, as in 15w37a and earlier 1.9 snapshots.");
+		DESCRIPTIONS.put(PUSHABLE_REINFORCED_DEEPSLATE, "Pistons can push reinforced deepslate, as in the 22w13a snapshot.");
+		DESCRIPTIONS.put(PISTONS_IGNORE_BORDER, "Pistons can push blocks past the world border, as before 1.8.7.");
+		DESCRIPTIONS.put(FLAME_ARROWS_DONT_LIGHT_TNT_CARTS, "Flaming arrows don't set off TNT minecarts, as before 14w26a (1.8).");
 		DESCRIPTIONS.put(TALL_PLANT_DOUBLE_DROP, "Tall plants drop twice when the block under them breaks, as before 14w30a (1.8).");
 		DESCRIPTIONS.put(TALL_FLOWER_DOUBLE_DROP, "Tall flowers drop twice when the block under them breaks, as before 1.8.1.");
 		DESCRIPTIONS.put(DOUBLE_PLANT_DOUBLE_DROP, "Double plants drop twice when they pop off, as before 17w47b (1.13).");

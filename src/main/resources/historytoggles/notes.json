@@ -336,7 +336,6 @@
  "arbitrary_block_placement_via_suppression": "Planned for the redstone pass: needs the old update code rebuilt.",
  "mc-166437": "Depends on old networking between the game and the server, which can't be swapped back in.",
  "mc-219875": "Depends on old networking between the game and the server, which can't be swapped back in.",
- "reinforced_deepslate_movable_by_pistons": "Only existed in a snapshot, never a full release. Queued after the release bugs.",
  "player_placed_sculk_shriekers_summoning_wardens": "Only existed in a snapshot, never a full release. Queued after the release bugs.",
  "mc-249369": "Only existed in a snapshot, never a full release. Queued after the release bugs.",
  "mc-249476": "Only existed in a snapshot, never a full release. Queued after the release bugs.",
