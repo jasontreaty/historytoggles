@@ -52,7 +52,9 @@
     "SpawnEggItemMixin",
     "AbstractCowMixin",
     "SpreadingSnowyBlockMixin",
-    "SmallFireballMixin"
+    "SmallFireballMixin",
+    "FoodOnAStickItemMixin",
+    "ServerLevelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
