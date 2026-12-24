@@ -275,6 +275,9 @@ public class HistoryTogglesScreen extends Screen {
 			}
 			if (!toggle.implemented()) {
 				lines.add(Component.literal("Always on for now: the old behavior isn't coded yet.").withStyle(ChatFormatting.RED).getVisualOrderText());
+				if (!toggle.note().isBlank()) {
+					lines.addAll(HistoryTogglesScreen.this.font.split(Component.literal(toggle.note()).withStyle(ChatFormatting.GRAY), 220));
+				}
 			}
 			this.tooltip = lines;
 		}

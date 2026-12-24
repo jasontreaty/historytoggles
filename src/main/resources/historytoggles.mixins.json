@@ -15,7 +15,14 @@
 		"AnimalMixin",
 		"MushroomCowMixin",
 		"ServerExplosionMixin",
-		"ZombieMixin"
+		"ZombieMixin",
+		"LivingEntityClimbMixin",
+		"BlockEntityMixin",
+		"DoorInteractGoalMixin",
+		"WitherBossMixin",
+		"FallingBlockEntityMixin",
+		"ArmorSlotMixin",
+		"TntBlockMixin"
 	],
 	"injectors": { "defaultRequire": 1 }
 }

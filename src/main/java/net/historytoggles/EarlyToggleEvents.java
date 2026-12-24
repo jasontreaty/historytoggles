@@ -26,6 +26,24 @@ final class EarlyToggleEvents {
 			}
 			return true;
 		});
+		// Alpha: opening a chest used up the held item.
+		net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			if (!level.isClientSide() && !player.isCreative() && WorldToggles.isOld(Toggles.CHESTS_EAT_ITEMS)
+				&& level.getBlockState(hit.getBlockPos()).getBlock() instanceof net.minecraft.world.level.block.ChestBlock) {
+				player.getItemInHand(hand).shrink(1);
+			}
+			return net.minecraft.world.InteractionResult.PASS;
+		});
+		// Beta 1.9 Prerelease 4: Silk Touch picked up spawners.
+		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
+			if (state.is(Blocks.SPAWNER) && !player.isCreative() && WorldToggles.isOld(Toggles.SILK_TOUCH_SPAWNERS)) {
+				var silk = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+					.getOrThrow(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH);
+				if (net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(silk, player.getMainHandItem()) > 0) {
+					net.minecraft.world.level.block.Block.popResource(level, pos, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SPAWNER));
+				}
+			}
+		});
 		// Indev: reach as far as the interaction attributes allow (64 blocks). The client reads the same attributes.
 		ServerTickEvents.END_SERVER_TICK.register(EarlyToggleEvents::updateReach);
 	}

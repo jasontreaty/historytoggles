@@ -27,9 +27,33 @@ public final class Toggles {
 	public static final String SAFE_FOUR_BLOCK_FALLS = "no_fall_damage_from_4_block_falls";
 	public static final String ZOMBIES_DONT_BURN = "zombies_not_burning_in_sunlight";
 
+	// Batch 2: Alpha to 1.4.
+	public static final String CHESTS_EAT_ITEMS = "items_used_up_when_opening_chests";
+	public static final String LADDERS_ANY_PART = "climbing_ladders_with_any_part_of_the_body";
+	public static final String CONTAINERS_KEEP_ITEMS = "furnaces_and_dispensers_not_dropping_contents_wh";
+	public static final String SILK_TOUCH_SPAWNERS = "silk_touch_picking_up_spawners";
+	public static final String ZOMBIES_BREAK_IRON_DOORS = "zombies_breaking_iron_doors";
+	public static final String WITHER_SPAWN_GRIEFS = "wither_s_spawn_explosion_ignoring_mobgriefing";
+	public static final String ANVIL_RESET_ON_FALL = "anvil_reset_to_undamaged_when_the_block_under_it";
+	public static final String FALLING_ANVILS_REPAIR = "falling_anvils_repairing_themselves";
+	public static final String ANY_ITEM_ARMOR = "any_item_in_armour_slots";
+	public static final String EXPLODED_TNT_DROPS = "mc-647";
+	public static final String WITHER_BREAKS_PORTALS = "mc-1243";
+
 	static final Map<String, String> DESCRIPTIONS = new LinkedHashMap<>();
 
 	static {
+		DESCRIPTIONS.put(CHESTS_EAT_ITEMS, "Opening a chest in Survival uses up one of the item in your hand, as before Alpha 1.2.6.");
+		DESCRIPTIONS.put(LADDERS_ANY_PART, "You can climb a ladder or vine touching your head, not just your feet, as before Beta 1.5.");
+		DESCRIPTIONS.put(CONTAINERS_KEEP_ITEMS, "Broken furnaces, smokers, blast furnaces, dispensers and droppers don't drop what's inside them, as before Beta 1.6.");
+		DESCRIPTIONS.put(SILK_TOUCH_SPAWNERS, "Mining a spawner with Silk Touch drops the spawner, as in Beta 1.9 Prerelease 4.");
+		DESCRIPTIONS.put(ZOMBIES_BREAK_IRON_DOORS, "Zombies can break down iron doors, as in the 1.2 snapshots.");
+		DESCRIPTIONS.put(WITHER_SPAWN_GRIEFS, "The wither's spawn explosion breaks blocks even with mobGriefing off, as before 12w40a.");
+		DESCRIPTIONS.put(ANVIL_RESET_ON_FALL, "A damaged anvil that falls lands as a brand-new anvil, as before 12w41a.");
+		DESCRIPTIONS.put(FALLING_ANVILS_REPAIR, "Same old falling-anvil repair as above, as before 12w41b.");
+		DESCRIPTIONS.put(ANY_ITEM_ARMOR, "Any item can go in your armor slots, as before 1.4.2.");
+		DESCRIPTIONS.put(EXPLODED_TNT_DROPS, "TNT caught in an explosion drops as an item instead of being lit, as before 1.4.3.");
+		DESCRIPTIONS.put(WITHER_BREAKS_PORTALS, "The wither can break End portal frames and End portals, as before 1.4.3.");
 		DESCRIPTIONS.put(TNT_VANISHES, "Breaking TNT in Survival makes it vanish with no drop, as in Classic before 0.30.");
 		DESCRIPTIONS.put(INFINITE_REACH, "Players can reach blocks and mobs up to 64 blocks away, as in early Indev.");
 		DESCRIPTIONS.put(BRIGHT_SPAWNS, "Hostile mobs can spawn in bright light, as in early Infdev.");

@@ -23,6 +23,14 @@ public final class ToggleRegistry {
 	}
 
 	static void load() {
+		JsonObject notes = new JsonObject();
+		try (InputStream in = ToggleRegistry.class.getResourceAsStream("/historytoggles/notes.json")) {
+			if (in != null) {
+				notes = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+			}
+		} catch (Exception e) {
+			HistoryToggles.LOGGER.warn("Could not read notes.json", e);
+		}
 		try (InputStream in = ToggleRegistry.class.getResourceAsStream("/historytoggles/toggles.json")) {
 			if (in == null) {
 				throw new IllegalStateException("toggles.json missing from the mod jar");
@@ -36,7 +44,8 @@ public final class ToggleRegistry {
 				String custom = Toggles.DESCRIPTIONS.get(id);
 				String description = custom != null ? custom : defaultDescription(name, patchedIn);
 				TOGGLES.put(id, new Toggle(id, name, o.get("category").getAsString(), patchedIn, o.get("update").getAsString(), o.get("bugs").getAsString(),
-					o.get("technical").getAsBoolean(), description, Toggles.DESCRIPTIONS.containsKey(id)));
+					o.get("technical").getAsBoolean(), description, Toggles.DESCRIPTIONS.containsKey(id),
+					notes.has(id) ? notes.get(id).getAsString() : ""));
 			}
 		} catch (Exception e) {
 			throw new RuntimeException("History Toggles could not read its toggle list", e);
