@@ -10,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.item.PrimedTnt;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,6 +27,14 @@ public abstract class LivingEntityMixin {
 		} else if ((direct instanceof EndCrystal || direct instanceof LargeFireball || source.is(DamageTypes.BAD_RESPAWN_POINT))
 			&& WorldToggles.isOn(Toggles.SHIELDS_IGNORE_OTHER_EXPLOSIONS)) {
 			cir.setReturnValue(Optional.empty());
+		}
+	}
+
+	/** Before 1.3.2 a 4-block fall did no damage, so falls counted one block shorter. */
+	@Inject(method = "calculateFallPower", at = @At("RETURN"), cancellable = true)
+	private void historytoggles$safeFourBlockFalls(double fallDistance, CallbackInfoReturnable<Double> cir) {
+		if ((Object) this instanceof Player && WorldToggles.isOn(Toggles.SAFE_FOUR_BLOCK_FALLS)) {
+			cir.setReturnValue(cir.getReturnValueD() - 1.0);
 		}
 	}
 }

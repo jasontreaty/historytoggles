@@ -14,6 +14,12 @@ repositories {
 loom {
 	splitEnvironmentSourceSets()
 
+	runs {
+		server {
+			vmArg "-Dhistorytoggles.audit=true"
+		}
+	}
+
 	mods {
 		"historytoggles" {
 			sourceSet sourceSets.main

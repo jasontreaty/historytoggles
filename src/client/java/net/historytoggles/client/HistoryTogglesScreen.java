@@ -54,6 +54,12 @@ public class HistoryTogglesScreen extends Screen {
 		row.addChild(CycleButton.booleanBuilder(Component.literal("Advanced: every change"), Component.literal("Default: preset"), this.advanced)
 			.create(0, 0, 180, 20, Component.literal("View"), (button, value) -> {
 				this.advanced = value;
+				// Advanced starts from the beginning: only the first update is on, and you build up from there.
+				if (value) {
+					PendingSelection.set(ToggleRegistry.firstUpdateIds());
+				} else {
+					PendingSelection.reset();
+				}
 				this.refresh();
 			}));
 		this.countLabel = row.addChild(new StringWidget(150, 20, Component.empty(), this.font));
@@ -66,8 +72,12 @@ public class HistoryTogglesScreen extends Screen {
 		});
 		this.list = this.layout.addToContents(new ToggleList());
 		LinearLayout footer = this.layout.addToFooter(LinearLayout.horizontal().spacing(8));
-		footer.addChild(Button.builder(Component.literal("Reset to preset"), b -> {
-			PendingSelection.reset();
+		footer.addChild(Button.builder(Component.literal("Reset"), b -> {
+			if (this.advanced) {
+				PendingSelection.set(ToggleRegistry.firstUpdateIds());
+			} else {
+				PendingSelection.reset();
+			}
 			this.refresh();
 		}).build());
 		footer.addChild(Button.builder(CommonComponents.GUI_DONE, b -> this.onClose()).build());
@@ -79,6 +89,7 @@ public class HistoryTogglesScreen extends Screen {
 	private void refresh() {
 		if (this.list != null) {
 			this.list.populate();
+			this.list.syncButtons();
 			this.list.setScrollAmount(0.0);
 		}
 		this.updateCount();
@@ -116,7 +127,7 @@ public class HistoryTogglesScreen extends Screen {
 			|| t.bugs().toLowerCase(Locale.ROOT).contains(f);
 	}
 
-	class ToggleList extends ContainerObjectSelectionList<ToggleEntry> {
+	class ToggleList extends ContainerObjectSelectionList<Row> {
 		ToggleList() {
 			super(Minecraft.getInstance(), HistoryTogglesScreen.this.width, HistoryTogglesScreen.this.layout.getContentHeight(),
 				HistoryTogglesScreen.this.layout.getHeaderHeight(), 24);
@@ -124,17 +135,35 @@ public class HistoryTogglesScreen extends Screen {
 
 		void populate() {
 			this.clearEntries();
-			List<Toggle> shown = new ArrayList<>();
-			for (Toggle t : ToggleRegistry.all()) {
-				boolean visible = HistoryTogglesScreen.this.advanced || t.implemented();
-				if (visible && HistoryTogglesScreen.this.matches(t)) {
-					shown.add(t);
+			if (!HistoryTogglesScreen.this.advanced) {
+				for (Toggle t : ToggleRegistry.all()) {
+					if (t.implemented() && HistoryTogglesScreen.this.matches(t)) {
+						this.addEntry(new ToggleEntry(t));
+					}
+				}
+				return;
+			}
+			List<Toggle> all = ToggleRegistry.all();
+			for (String update : ToggleRegistry.updates()) {
+				List<Toggle> inUpdate = new ArrayList<>();
+				for (Toggle t : all) {
+					if (t.update().equals(update) && HistoryTogglesScreen.this.matches(t)) {
+						inUpdate.add(t);
+					}
+				}
+				if (inUpdate.isEmpty()) {
+					continue;
+				}
+				this.addEntry(new UpdateHeader(update, inUpdate));
+				for (Toggle t : inUpdate) {
+					this.addEntry(new ToggleEntry(t));
 				}
 			}
-			// Playable changes first, then everything else in release order.
-			shown.sort((a, b) -> Boolean.compare(b.implemented(), a.implemented()));
-			for (Toggle t : shown) {
-				this.addEntry(new ToggleEntry(t));
+		}
+
+		void syncButtons() {
+			for (Row row : this.children()) {
+				row.sync();
 			}
 		}
 
@@ -146,14 +175,72 @@ public class HistoryTogglesScreen extends Screen {
 		@Override
 		public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 			super.extractWidgetRenderState(graphics);
-			ToggleEntry hovered = this.getHovered();
-			if (hovered != null) {
-				graphics.setTooltipForNextFrame(hovered.tooltip, graphics.mouseX(), graphics.mouseY());
+			Row hovered = this.getHovered();
+			if (hovered instanceof ToggleEntry entry) {
+				graphics.setTooltipForNextFrame(entry.tooltip, graphics.mouseX(), graphics.mouseY());
 			}
 		}
 	}
 
-	class ToggleEntry extends ContainerObjectSelectionList.Entry<ToggleEntry> {
+	abstract static class Row extends ContainerObjectSelectionList.Entry<Row> {
+		void sync() {
+		}
+	}
+
+	class UpdateHeader extends Row {
+		private final Component label;
+		private final Button allOn;
+		private final Button allOff;
+
+		UpdateHeader(String update, List<Toggle> toggles) {
+			long playable = toggles.stream().filter(Toggle::implemented).count();
+			this.label = Component.literal(update).withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW)
+				.append(Component.literal("  " + playable + " of " + toggles.size() + " playable").withStyle(ChatFormatting.GRAY));
+			this.allOn = Button.builder(Component.literal("All on"), b -> this.setAll(toggles, true)).width(50).build();
+			this.allOff = Button.builder(Component.literal("All off"), b -> this.setAll(toggles, false)).width(50).build();
+			this.allOn.active = playable > 0;
+			this.allOff.active = playable > 0;
+		}
+
+		private void setAll(List<Toggle> toggles, boolean on) {
+			for (Toggle t : toggles) {
+				if (t.implemented()) {
+					if (on) {
+						PendingSelection.current().add(t.id());
+					} else {
+						PendingSelection.current().remove(t.id());
+					}
+				}
+			}
+			if (HistoryTogglesScreen.this.list != null) {
+				HistoryTogglesScreen.this.list.syncButtons();
+			}
+			HistoryTogglesScreen.this.updateCount();
+		}
+
+		@Override
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+			graphics.text(HistoryTogglesScreen.this.font, this.label.getVisualOrderText(), this.getContentX(), this.getContentY() + 6, -1);
+			this.allOff.setX(this.getContentRight() - 50);
+			this.allOff.setY(this.getContentY());
+			this.allOn.setX(this.getContentRight() - 104);
+			this.allOn.setY(this.getContentY());
+			this.allOn.extractRenderState(graphics);
+			this.allOff.extractRenderState(graphics);
+		}
+
+		@Override
+		public List<? extends GuiEventListener> children() {
+			return List.<AbstractWidget>of(this.allOn, this.allOff);
+		}
+
+		@Override
+		public List<? extends NarratableEntry> narratables() {
+			return List.<AbstractWidget>of(this.allOn, this.allOff);
+		}
+	}
+
+	class ToggleEntry extends Row {
 		private final Toggle toggle;
 		private final CycleButton<Boolean> button;
 		private final List<FormattedCharSequence> tooltip;
@@ -188,6 +275,14 @@ public class HistoryTogglesScreen extends Screen {
 				lines.add(Component.literal("Listed from the bug sheet. The code for this one isn't written yet.").withStyle(ChatFormatting.RED).getVisualOrderText());
 			}
 			this.tooltip = lines;
+		}
+
+		@Override
+		void sync() {
+			boolean on = PendingSelection.current().contains(this.toggle.id());
+			if (this.button.getValue() != on) {
+				this.button.setValue(on);
+			}
 		}
 
 		@Override

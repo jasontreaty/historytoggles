@@ -26,6 +26,10 @@ public final class PendingSelection {
 		armed = false;
 	}
 
+	public static synchronized void set(Set<String> ids) {
+		selection = new LinkedHashSet<>(ids);
+	}
+
 	public static synchronized void arm() {
 		current();
 		armed = true;

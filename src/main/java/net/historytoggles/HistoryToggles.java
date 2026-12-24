@@ -12,6 +12,11 @@ public class HistoryToggles implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ToggleRegistry.load();
+		EarlyToggleEvents.register();
+		if (Boolean.getBoolean("historytoggles.audit")) {
+			// Dev check: load every mixin target now so a broken injection fails at startup.
+			ServerLifecycleEvents.SERVER_STARTED.register(server -> org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit());
+		}
 		ServerLifecycleEvents.SERVER_STARTING.register(WorldToggles::onServerStarting);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> WorldToggles.onServerStopped());
 	}

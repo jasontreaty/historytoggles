@@ -35,7 +35,7 @@ public final class ToggleRegistry {
 				String patchedIn = o.get("patchedIn").getAsString();
 				String custom = Toggles.DESCRIPTIONS.get(id);
 				String description = custom != null ? custom : defaultDescription(name, patchedIn);
-				TOGGLES.put(id, new Toggle(id, name, o.get("category").getAsString(), patchedIn, o.get("bugs").getAsString(),
+				TOGGLES.put(id, new Toggle(id, name, o.get("category").getAsString(), patchedIn, o.get("update").getAsString(), o.get("bugs").getAsString(),
 					o.get("technical").getAsBoolean(), description, Toggles.DESCRIPTIONS.containsKey(id)));
 			}
 		} catch (Exception e) {
@@ -59,6 +59,36 @@ public final class ToggleRegistry {
 	public static Toggle get(String id) {
 		return TOGGLES.get(id);
 	}
+
+	/** Update names in release order, with undated rows last. */
+	public static List<String> updates() {
+		List<String> order = new ArrayList<>();
+		for (Toggle t : TOGGLES.values()) {
+			if (!order.contains(t.update()) && !t.update().equals(UNDATED)) {
+				order.add(t.update());
+			}
+		}
+		order.add(UNDATED);
+		return order;
+	}
+
+	/** The playable toggles of the earliest update that has any, which Advanced starts with. */
+	public static Set<String> firstUpdateIds() {
+		Set<String> ids = new LinkedHashSet<>();
+		for (String update : updates()) {
+			for (Toggle t : TOGGLES.values()) {
+				if (t.update().equals(update) && t.implemented()) {
+					ids.add(t.id());
+				}
+			}
+			if (!ids.isEmpty()) {
+				return ids;
+			}
+		}
+		return ids;
+	}
+
+	public static final String UNDATED = "Not dated yet";
 
 	public static Set<String> presetIds() {
 		Set<String> ids = new LinkedHashSet<>();

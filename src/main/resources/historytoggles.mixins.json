@@ -7,7 +7,15 @@
 		"TurtleEggBlockMixin",
 		"PortalForcerMixin",
 		"ZombifiedPiglinMixin",
-		"LivingEntityMixin"
+		"LivingEntityMixin",
+		"MonsterMixin",
+		"EntityMixin",
+		"PigMixin",
+		"AbstractMinecartMixin",
+		"AnimalMixin",
+		"MushroomCowMixin",
+		"ServerExplosionMixin",
+		"ZombieMixin"
 	],
 	"injectors": { "defaultRequire": 1 }
 }
