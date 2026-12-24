@@ -48,7 +48,8 @@
     "CreeperMixin",
     "DoublePlantBlockMixin",
     "PistonBaseBlockMixin",
-    "MinecartTNTMixin"
+    "MinecartTNTMixin",
+    "SpawnEggItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1

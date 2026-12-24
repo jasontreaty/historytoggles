@@ -434,5 +434,15 @@
  "mc-302022": "Depends on old networking between the game and the server, which can't be swapped back in.",
  "chunk_unload_item_and_entity_dupes": "Left out on purpose: it worked by breaking world saving, so bringing it back could damage worlds.",
  "mc-151": "TNT duping still works in 26.4.1 with newer setups, so there's nothing to bring back.",
- "tnt_carpet_and_rail_duping": "Still works in 26.4.1."
+ "tnt_carpet_and_rail_duping": "Still works in 26.4.1.",
+ "mc-124320": "What endermen can pick up is set by block tags when the game starts.",
+ "mc-44959": "Which mobs count as undead is set by entity tags when the game starts.",
+ "mc-94013": "Block strength and dragon immunity are set by data when the game starts.",
+ "mc-5312": "Enchantment effects are set by data when the game starts.",
+ "mc-5585": "Enchantment effects are set by data when the game starts.",
+ "mc-34661": "Enchantment effects are set by data when the game starts.",
+ "mc-29866": "Enchantment effects are set by data when the game starts.",
+ "mc-141961": "Which enchantments combine is set by data when the game starts.",
+ "mc-137102": "Tool durability use is set by item data when the game starts.",
+ "bedrock_and_end_portal_frame_breaking": "Still works in 26.4.1."
 }

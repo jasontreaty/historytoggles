@@ -36,5 +36,17 @@ public abstract class LivingEntityMixin {
 		if ((Object) this instanceof Player && WorldToggles.isOld(Toggles.SAFE_FOUR_BLOCK_FALLS)) {
 			cir.setReturnValue(cir.getReturnValueD() - 1.0);
 		}
+		LivingEntity self = (LivingEntity) (Object) this;
+		net.minecraft.world.effect.MobEffectInstance jump = self.getEffect(net.minecraft.world.effect.MobEffects.JUMP_BOOST);
+		if (jump != null && WorldToggles.isOld(Toggles.JUMP_BOOST_NO_FALL_HELP)) {
+			cir.setReturnValue(cir.getReturnValueD() + jump.getAmplifier() + 1.0);
+		}
+	}
+
+	@org.spongepowered.asm.mixin.injection.Redirect(method = "checkTotemDeathProtection", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;shrink(I)V", ordinal = 0))
+	private void historytoggles$keepTotem(net.minecraft.world.item.ItemStack stack, int amount) {
+		if (!WorldToggles.isOld(Toggles.TOTEM_NOT_USED_UP)) {
+			stack.shrink(amount);
+		}
 	}
 }
