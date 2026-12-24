@@ -49,4 +49,12 @@ public abstract class LivingEntityMixin {
 			stack.shrink(amount);
 		}
 	}
+
+	@org.spongepowered.asm.mixin.injection.Redirect(method = "dropExperience", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/gamerules/GameRules;get(Lnet/minecraft/world/level/gamerules/GameRule;)Ljava/lang/Object;"))
+	private Object historytoggles$xpIgnoresLootRule(net.minecraft.world.level.gamerules.GameRules rules, net.minecraft.world.level.gamerules.GameRule<?> rule) {
+		if (rule == net.minecraft.world.level.gamerules.GameRules.MOB_DROPS && WorldToggles.isOld(Toggles.XP_IGNORES_MOB_LOOT_RULE)) {
+			return Boolean.TRUE;
+		}
+		return rules.get(rule);
+	}
 }

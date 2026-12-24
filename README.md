@@ -5,7 +5,7 @@ A Fabric mod for Minecraft 26.4.1 that brings back fixed bugs and exploits from 
 ## Install
 
 1. Install Fabric Loader (0.20.1 or newer) and Fabric API for 26.4.1.
-2. Download [`download/historytoggles-0.14.0.jar`](download/historytoggles-0.14.0.jar) (open it, then use the download button). Earlier builds are kept in the same folder.
+2. Download [`download/historytoggles-0.14.1.jar`](download/historytoggles-0.14.1.jar) (open it, then use the download button). Earlier builds are kept in the same folder.
 3. Put the jar in your `.minecraft/mods` folder.
 
 ## Use
@@ -25,6 +25,7 @@ Added in 0.14.0:
 
 - Carrots and warped fungus on a stick never break
 - Sleeping always resets the rain timer
+- Mobs drop XP with doMobLoot off
 
 Added in 0.13.0:
 
