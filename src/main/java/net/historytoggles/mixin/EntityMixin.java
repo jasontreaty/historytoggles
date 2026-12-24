@@ -23,4 +23,13 @@ public abstract class EntityMixin {
 			cir.setReturnValue(false);
 		}
 	}
+
+	@Inject(method = "isPushedByFluid", at = @At("HEAD"), cancellable = true)
+	private void historytoggles$noWaterPush(CallbackInfoReturnable<Boolean> cir) {
+		Object self = this;
+		if ((self instanceof net.minecraft.world.entity.item.PrimedTnt || self instanceof net.minecraft.world.entity.vehicle.minecart.AbstractMinecart)
+			&& WorldToggles.isOld(Toggles.WATER_DOESNT_PUSH_TNT_CARTS)) {
+			cir.setReturnValue(false);
+		}
+	}
 }

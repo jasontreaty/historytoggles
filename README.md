@@ -5,7 +5,7 @@ A Fabric mod for Minecraft 26.4.1 that brings back fixed bugs and exploits from 
 ## Install
 
 1. Install Fabric Loader (0.20.1 or newer) and Fabric API for 26.4.1.
-2. Download [`download/historytoggles-0.10.0.jar`](download/historytoggles-0.10.0.jar) (open it, then use the download button). Earlier builds are kept in the same folder.
+2. Download [`download/historytoggles-0.10.1.jar`](download/historytoggles-0.10.1.jar) (open it, then use the download button). Earlier builds are kept in the same folder.
 3. Put the jar in your `.minecraft/mods` folder.
 
 ## Use
@@ -26,6 +26,7 @@ Added in 0.10.0 (redstone):
 - Pistons push obsidian and reinforced deepslate
 - Pistons push blocks past the world border
 - Flaming arrows don't set off TNT minecarts
+- Flowing water doesn't push minecarts or lit TNT
 
 Added in 0.9.0 (dupes):
 
