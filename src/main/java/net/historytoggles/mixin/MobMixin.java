@@ -15,6 +15,9 @@ public abstract class MobMixin {
 	private void historytoggles$boatShade(CallbackInfoReturnable<Boolean> cir) {
 		if (((Mob) (Object) this).getVehicle() instanceof AbstractBoat && WorldToggles.isOld(Toggles.BOAT_UNDEAD_DONT_BURN)) {
 			cir.setReturnValue(false);
+		} else if (((Mob) (Object) this).getVehicle() instanceof net.minecraft.world.entity.vehicle.minecart.AbstractMinecart
+			&& WorldToggles.isOld(Toggles.MINECART_UNDEAD_DONT_BURN)) {
+			cir.setReturnValue(false);
 		}
 	}
 }

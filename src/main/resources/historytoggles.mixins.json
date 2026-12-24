@@ -43,7 +43,9 @@
     "TripWireHookBlockMixin",
     "DrownedMixin",
     "MinecartFurnaceMixin",
-    "LlamaMixin"
+    "LlamaMixin",
+    "EnchantingTableBlockMixin",
+    "CreeperMixin"
   ],
   "injectors": {
     "defaultRequire": 1

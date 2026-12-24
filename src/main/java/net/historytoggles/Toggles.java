@@ -60,6 +60,11 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String MINECART_UNDEAD_DONT_BURN = "mc-143732";
+	public static final String SCAFFOLDING_SPAWNS = "mc-150488";
+	public static final String CHORUS_FLOWER_SPAWNS = "mc-160610";
+	public static final String ONLY_AIR_PASSES_ENCHANT_POWER = "mc-2474";
+	public static final String FREE_FIRE_CHARGE_CREEPERS = "mc-257875";
 	public static final String BABY_ZOMBIES_DONT_BURN = "mc-3115";
 	public static final String NO_RIVER_DROWNED = "mc-136327";
 	public static final String GLOWING_BLOCK_SPAWNS = "mc-148610";
@@ -82,6 +87,11 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(MINECART_UNDEAD_DONT_BURN, "Undead riding minecarts don't burn in daylight, as before 20w45a (1.17).");
+		DESCRIPTIONS.put(SCAFFOLDING_SPAWNS, "Mobs can spawn on scaffolding, as before 22w42a (1.19.3).");
+		DESCRIPTIONS.put(CHORUS_FLOWER_SPAWNS, "Mobs can spawn on chorus flowers, as before 22w42a (1.19.3).");
+		DESCRIPTIONS.put(ONLY_AIR_PASSES_ENCHANT_POWER, "Any block between a bookshelf and an enchanting table, even a torch or carpet, blocks it, as before 23w14a (1.20).");
+		DESCRIPTIONS.put(FREE_FIRE_CHARGE_CREEPERS, "Lighting a creeper with a fire charge doesn't use it up, as before 23w03a (1.19.4).");
 		DESCRIPTIONS.put(BABY_ZOMBIES_DONT_BURN, "Baby zombies don't burn in daylight, as before 18w10d (1.13).");
 		DESCRIPTIONS.put(NO_RIVER_DROWNED, "Drowned never spawn naturally in rivers, as before 19w12b (1.14).");
 		DESCRIPTIONS.put(GLOWING_BLOCK_SPAWNS, "Hostile mobs spawn on glowstone and sea lanterns, as before 1.14.3-pre1.");

@@ -28,6 +28,10 @@ public abstract class BlockStateBaseMixin {
 			cir.setReturnValue(true);
 		} else if ((block == Blocks.GLOWSTONE || block == Blocks.SEA_LANTERN) && WorldToggles.isOld(Toggles.GLOWING_BLOCK_SPAWNS)) {
 			cir.setReturnValue(true);
+		} else if (block == Blocks.SCAFFOLDING && WorldToggles.isOld(Toggles.SCAFFOLDING_SPAWNS)) {
+			cir.setReturnValue(true);
+		} else if (block == Blocks.CHORUS_FLOWER && WorldToggles.isOld(Toggles.CHORUS_FLOWER_SPAWNS)) {
+			cir.setReturnValue(true);
 		} else if (block == Blocks.MAGMA_BLOCK && WorldToggles.isOld(Toggles.MAGMA_SPAWNS)) {
 			cir.setReturnValue(true);
 		}

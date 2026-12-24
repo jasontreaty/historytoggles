@@ -114,5 +114,17 @@
  "mc-160123": "Block drops are set by loot tables when the game starts.",
  "mc-136360": "Block drops are set by loot tables when the game starts.",
  "mc-140544": "Which tools speed up mining is set by block tags when the game starts.",
- "mc-133292": "Which mobs can drown is set by entity tags when the game starts."
+ "mc-133292": "Which mobs can drown is set by entity tags when the game starts.",
+ "mc-222797": "What axolotls breed with is set by item tags when the game starts.",
+ "mc-70738": "Mob drops are set by loot tables when the game starts.",
+ "mc-261275": "Sniffer finds are set by loot tables when the game starts.",
+ "mc-226761": "Goat horn drops are set by loot tables when the game starts.",
+ "mc-241152": "Where goats spawn is set by block tags when the game starts.",
+ "frogs_spawning_on_moss_carpet": "Where frogs spawn is set by block tags when the game starts.",
+ "mc-226926": "Ore spread is world generation; changing it would only affect new chunks and isn't planned.",
+ "mc-222051": "Ore spread is world generation; changing it would only affect new chunks and isn't planned.",
+ "mc-225030": "Dungeon frequency is world generation and isn't planned.",
+ "mc-203867": "World generation, isn't planned.",
+ "mc-197942": "World generation, isn't planned.",
+ "mc-85975": "Biome spawn lists are set by data when the game starts."
 }
