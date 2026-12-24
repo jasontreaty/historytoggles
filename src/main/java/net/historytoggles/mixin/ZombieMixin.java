@@ -12,7 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ZombieMixin {
 	@Inject(method = "isSunSensitive", at = @At("HEAD"), cancellable = true)
 	private void historytoggles$noSunburn(CallbackInfoReturnable<Boolean> cir) {
-		if (WorldToggles.isOld(Toggles.ZOMBIES_DONT_BURN)) {
+		if (WorldToggles.isOld(Toggles.ZOMBIES_DONT_BURN)
+			|| (((net.minecraft.world.entity.monster.zombie.Zombie) (Object) this).isBaby() && WorldToggles.isOld(Toggles.BABY_ZOMBIES_DONT_BURN))) {
 			cir.setReturnValue(false);
 		}
 	}

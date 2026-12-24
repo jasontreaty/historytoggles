@@ -107,5 +107,12 @@
  "mc-44140": "How flammable blocks are is set when the game starts.",
  "mc-49666": "Villager trades were rebuilt in 1.14 and again in 26.1.",
  "mc-107410": "Snapshot-only behavior that never reached a release.",
- "mc-7222": "Bringing back over-stacking risks corrupting saves; left out on purpose."
+ "mc-7222": "Bringing back over-stacking risks corrupting saves; left out on purpose.",
+ "mc-158843": "Jack o'lanterns and redstone lamps allow spawning again in 26.4.1, so there's nothing to bring back.",
+ "mc-148354": "26.4.1 already needs water under guardians from spawners.",
+ "mc-112579": "Music disc drops are set by data (entity tags) when the game starts.",
+ "mc-160123": "Block drops are set by loot tables when the game starts.",
+ "mc-136360": "Block drops are set by loot tables when the game starts.",
+ "mc-140544": "Which tools speed up mining is set by block tags when the game starts.",
+ "mc-133292": "Which mobs can drown is set by entity tags when the game starts."
 }

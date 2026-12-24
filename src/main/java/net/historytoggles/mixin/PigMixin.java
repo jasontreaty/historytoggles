@@ -17,4 +17,12 @@ public abstract class PigMixin {
 			cir.setReturnValue(cir.getReturnValueF() * 2.0F);
 		}
 	}
+
+	@org.spongepowered.asm.mixin.injection.ModifyVariable(method = "thunderHit", at = @At("STORE"))
+	private net.minecraft.world.entity.monster.zombie.ZombifiedPiglin historytoggles$adultPigman(net.minecraft.world.entity.monster.zombie.ZombifiedPiglin piglin) {
+		if (piglin != null && WorldToggles.isOld(Toggles.ADULT_LIGHTNING_PIGMEN)) {
+			piglin.setBaby(false);
+		}
+		return piglin;
+	}
 }

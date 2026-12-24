@@ -60,6 +60,13 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String BABY_ZOMBIES_DONT_BURN = "mc-3115";
+	public static final String NO_RIVER_DROWNED = "mc-136327";
+	public static final String GLOWING_BLOCK_SPAWNS = "mc-148610";
+	public static final String ANY_FURNACE_MINECART_FUEL = "mc-163375";
+	public static final String ADULT_LIGHTNING_PIGMEN = "mc-82235";
+	public static final String ANYTHING_BREAKS_TURTLE_EGGS = "mc-134162";
+	public static final String LLAMAS_EAT_HAY_IN_LOVE = "mc-119607";
 	public static final String WITHER_BREAKS_STRUCTURE_BLOCKS = "mc-106747";
 	public static final String RIDING_PETS_TELEPORT = "mc-95367";
 	public static final String LADDERS_ANY_BLOCK = "mc-117331";
@@ -75,6 +82,13 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(BABY_ZOMBIES_DONT_BURN, "Baby zombies don't burn in daylight, as before 18w10d (1.13).");
+		DESCRIPTIONS.put(NO_RIVER_DROWNED, "Drowned never spawn naturally in rivers, as before 19w12b (1.14).");
+		DESCRIPTIONS.put(GLOWING_BLOCK_SPAWNS, "Hostile mobs spawn on glowstone and sea lanterns, as before 1.14.3-pre1.");
+		DESCRIPTIONS.put(ANY_FURNACE_MINECART_FUEL, "Furnace minecarts take any item as fuel, as before 19w46a (1.15).");
+		DESCRIPTIONS.put(ADULT_LIGHTNING_PIGMEN, "Baby pigs struck by lightning become adult zombified piglins, as before 20w06a (1.16).");
+		DESCRIPTIONS.put(ANYTHING_BREAKS_TURTLE_EGGS, "Items, minecarts and XP orbs break turtle eggs, as before 20w06a (1.16).");
+		DESCRIPTIONS.put(LLAMAS_EAT_HAY_IN_LOVE, "Llamas eat hay bales even when already in love mode, as before 18w32a (1.13.1).");
 		DESCRIPTIONS.put(WITHER_BREAKS_STRUCTURE_BLOCKS, "The wither can break structure blocks and structure voids, as before 16w38a.");
 		DESCRIPTIONS.put(RIDING_PETS_TELEPORT, "Tamed pets riding a minecart or boat still teleport to you, as before 1.12-pre1.");
 		DESCRIPTIONS.put(LADDERS_ANY_BLOCK, "Ladders and tripwire hooks can be placed on any block, as before 1.12-pre3.");

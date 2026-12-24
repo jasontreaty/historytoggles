@@ -21,4 +21,12 @@ public abstract class TurtleEggBlockMixin {
 			cir.setReturnValue(level.getRandom().nextFloat() < DimensionDefaults.TURTLE_EGG_HATCH_CHANCE);
 		}
 	}
+
+	/** Before 1.16 anything landing on or walking over eggs could break them, not just living mobs. */
+	@Inject(method = "canDestroyEgg", at = @At("HEAD"), cancellable = true)
+	private void historytoggles$anythingBreaksEggs(net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.world.entity.Entity entity, CallbackInfoReturnable<Boolean> cir) {
+		if (!(entity instanceof net.minecraft.world.entity.LivingEntity) && WorldToggles.isOld(Toggles.ANYTHING_BREAKS_TURTLE_EGGS)) {
+			cir.setReturnValue(true);
+		}
+	}
 }
