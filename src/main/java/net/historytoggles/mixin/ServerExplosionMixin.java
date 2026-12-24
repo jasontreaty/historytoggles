@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public abstract class ServerExplosionMixin {
 	@Redirect(method = "hurtEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isPushedByExplosions()Z"))
 	private boolean historytoggles$noPlayerKnockback(Entity entity) {
-		if (entity instanceof Player && WorldToggles.isOn(Toggles.NO_EXPLOSION_KNOCKBACK)) {
+		if (entity instanceof Player && WorldToggles.isOld(Toggles.NO_EXPLOSION_KNOCKBACK)) {
 			return false;
 		}
 		return entity.isPushedByExplosions();

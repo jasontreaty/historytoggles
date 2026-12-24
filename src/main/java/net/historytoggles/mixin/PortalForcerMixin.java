@@ -11,6 +11,6 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class PortalForcerMixin {
 	@ModifyVariable(method = "findClosestPortalPosition", at = @At("STORE"), ordinal = 0)
 	private int historytoggles$widerSearch(int radius) {
-		return WorldToggles.isOn(Toggles.WIDER_PORTAL_SEARCH) ? radius + 1 : radius;
+		return WorldToggles.isOld(Toggles.WIDER_PORTAL_SEARCH) ? radius + 1 : radius;
 	}
 }

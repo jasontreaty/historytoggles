@@ -5,19 +5,21 @@ A Fabric mod for Minecraft 26.4.1 that brings back fixed bugs and exploits from 
 ## Install
 
 1. Install Fabric Loader (0.20.1 or newer) and Fabric API for 26.4.1.
-2. Download [`download/historytoggles-0.2.0.jar`](download/historytoggles-0.2.0.jar) (open it, then use the download button). The first build, 0.1.0, is kept in the same folder.
+2. Download [`download/historytoggles-0.3.0.jar`](download/historytoggles-0.3.0.jar) (open it, then use the download button). Earlier builds are kept in the same folder.
 3. Put the jar in your `.minecraft/mods` folder.
 
 ## Use
 
 Create World → **More** tab → **History Toggles...**
 
-- **Default view:** the changes that work so far, with the preset turned on.
-- **Advanced view:** all 1,643 changes from the bug sheet, grouped by update in release order, searchable. It starts with everything off except the first update, so you can go through and build the version you want. Each update has All on / All off buttons. Ones without code yet are greyed out.
+Each toggle is one fix from Minecraft's history. **On** applies the fix, as in today's game. **Off** brings back the behavior from before it.
 
-Choices are saved in the world folder as `historytoggles.json`.
+- **Default view:** every fix is on, so the game plays like normal 26.4.1. Turn off the ones you want back.
+- **Advanced view:** all 1,643 changes, grouped by update in release order and searchable. It starts with only the first update's fixes on, so you add updates to build the version you want. Each update has All on / All off buttons. Changes whose old behavior isn't coded yet stay on and are greyed out.
 
-## Working toggles
+Choices are saved in the world folder as `historytoggles.json` (the list of fixes that are off). Worlds saved by 0.1.0 or 0.2.0 keep the same behavior.
+
+## Playable changes (turn the fix off to get the old behavior)
 
 Added in 0.2.0, oldest first:
 

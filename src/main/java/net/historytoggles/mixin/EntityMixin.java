@@ -19,7 +19,7 @@ public abstract class EntityMixin {
 	@Inject(method = "fireImmune", at = @At("HEAD"), cancellable = true)
 	private void historytoggles$netherMobsBurn(CallbackInfoReturnable<Boolean> cir) {
 		EntityType<?> type = this.getType();
-		if ((type == EntityTypes.ZOMBIFIED_PIGLIN || type == EntityTypes.GHAST) && WorldToggles.isOn(Toggles.NETHER_MOBS_BURN)) {
+		if ((type == EntityTypes.ZOMBIFIED_PIGLIN || type == EntityTypes.GHAST) && WorldToggles.isOld(Toggles.NETHER_MOBS_BURN)) {
 			cir.setReturnValue(false);
 		}
 	}

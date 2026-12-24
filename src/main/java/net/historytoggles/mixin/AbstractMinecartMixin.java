@@ -15,7 +15,7 @@ public abstract class AbstractMinecartMixin {
 	@Inject(method = "getMaxSpeed", at = @At("RETURN"), cancellable = true)
 	private void historytoggles$fastMinecart(ServerLevel level, CallbackInfoReturnable<Double> cir) {
 		AbstractMinecart self = (AbstractMinecart) (Object) this;
-		if (self.getFirstPassenger() instanceof Player && WorldToggles.isOn(Toggles.FAST_RIDING)) {
+		if (self.getFirstPassenger() instanceof Player && WorldToggles.isOld(Toggles.FAST_RIDING)) {
 			cir.setReturnValue(cir.getReturnValueD() * 2.0);
 		}
 	}

@@ -22,10 +22,10 @@ public abstract class LivingEntityMixin {
 	@Inject(method = "applyItemBlocking", at = @At("HEAD"), cancellable = true)
 	private void historytoggles$oldShieldGaps(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Optional<Float>> cir) {
 		Entity direct = source.getDirectEntity();
-		if (direct instanceof PrimedTnt && WorldToggles.isOn(Toggles.SHIELDS_IGNORE_TNT)) {
+		if (direct instanceof PrimedTnt && WorldToggles.isOld(Toggles.SHIELDS_IGNORE_TNT)) {
 			cir.setReturnValue(Optional.empty());
 		} else if ((direct instanceof EndCrystal || direct instanceof LargeFireball || source.is(DamageTypes.BAD_RESPAWN_POINT))
-			&& WorldToggles.isOn(Toggles.SHIELDS_IGNORE_OTHER_EXPLOSIONS)) {
+			&& WorldToggles.isOld(Toggles.SHIELDS_IGNORE_OTHER_EXPLOSIONS)) {
 			cir.setReturnValue(Optional.empty());
 		}
 	}
@@ -33,7 +33,7 @@ public abstract class LivingEntityMixin {
 	/** Before 1.3.2 a 4-block fall did no damage, so falls counted one block shorter. */
 	@Inject(method = "calculateFallPower", at = @At("RETURN"), cancellable = true)
 	private void historytoggles$safeFourBlockFalls(double fallDistance, CallbackInfoReturnable<Double> cir) {
-		if ((Object) this instanceof Player && WorldToggles.isOn(Toggles.SAFE_FOUR_BLOCK_FALLS)) {
+		if ((Object) this instanceof Player && WorldToggles.isOld(Toggles.SAFE_FOUR_BLOCK_FALLS)) {
 			cir.setReturnValue(cir.getReturnValueD() - 1.0);
 		}
 	}

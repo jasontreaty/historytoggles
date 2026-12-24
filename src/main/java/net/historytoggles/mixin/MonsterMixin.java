@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MonsterMixin {
 	@Inject(method = "isDarkEnoughToSpawn", at = @At("HEAD"), cancellable = true)
 	private static void historytoggles$brightSpawns(ServerLevelAccessor level, BlockPos pos, RandomSource random, CallbackInfoReturnable<Boolean> cir) {
-		if (WorldToggles.isOn(Toggles.BRIGHT_SPAWNS)) {
+		if (WorldToggles.isOld(Toggles.BRIGHT_SPAWNS)) {
 			cir.setReturnValue(true);
 		}
 	}

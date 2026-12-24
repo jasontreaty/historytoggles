@@ -17,7 +17,7 @@ public abstract class ZombifiedPiglinMixin {
 	@Inject(method = "customServerAiStep", at = @At("TAIL"))
 	private void historytoggles$keepPlayerCredit(ServerLevel level, CallbackInfo ci) {
 		ZombifiedPiglin self = (ZombifiedPiglin) (Object) this;
-		if (WorldToggles.isOn(Toggles.PIGLIN_PLAYER_LOOT) && self.isAngry()) {
+		if (WorldToggles.isOld(Toggles.PIGLIN_PLAYER_LOOT) && self.isAngry()) {
 			LivingEntity target = self.getTarget();
 			if (target instanceof Player player) {
 				self.setLastHurtByPlayer(player, 100);

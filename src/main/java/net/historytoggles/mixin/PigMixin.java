@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class PigMixin {
 	@Inject(method = "getRiddenSpeed", at = @At("RETURN"), cancellable = true)
 	private void historytoggles$fastPig(Player controller, CallbackInfoReturnable<Float> cir) {
-		if (WorldToggles.isOn(Toggles.FAST_RIDING)) {
+		if (WorldToggles.isOld(Toggles.FAST_RIDING)) {
 			cir.setReturnValue(cir.getReturnValueF() * 2.0F);
 		}
 	}

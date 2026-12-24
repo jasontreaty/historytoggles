@@ -51,10 +51,10 @@ public class HistoryTogglesScreen extends Screen {
 		header.defaultCellSetting().alignHorizontallyCenter();
 		header.addChild(new StringWidget(TITLE, this.font));
 		LinearLayout row = header.addChild(LinearLayout.horizontal().spacing(8));
-		row.addChild(CycleButton.booleanBuilder(Component.literal("Advanced: every change"), Component.literal("Default: preset"), this.advanced)
+		row.addChild(CycleButton.booleanBuilder(Component.literal("Advanced: build from the start"), Component.literal("Default: all fixes on"), this.advanced)
 			.create(0, 0, 180, 20, Component.literal("View"), (button, value) -> {
 				this.advanced = value;
-				// Advanced starts from the beginning: only the first update is on, and you build up from there.
+				// Advanced starts from the oldest game: only the first update's fixes are on, and you add updates from there.
 				if (value) {
 					PendingSelection.set(ToggleRegistry.firstUpdateIds());
 				} else {
@@ -98,7 +98,7 @@ public class HistoryTogglesScreen extends Screen {
 	private void updateCount() {
 		if (this.countLabel != null) {
 			long playable = ToggleRegistry.all().stream().filter(Toggle::implemented).count();
-			this.countLabel.setMessage(Component.literal(PendingSelection.current().size() + " on, " + playable + " playable")
+			this.countLabel.setMessage(Component.literal(PendingSelection.current().size() + " of " + playable + " fixes on")
 				.withStyle(ChatFormatting.GRAY));
 		}
 	}
@@ -252,9 +252,9 @@ public class HistoryTogglesScreen extends Screen {
 			Set<String> selection = PendingSelection.current();
 			this.name = Component.literal(toggle.name()).withStyle(toggle.implemented() ? ChatFormatting.WHITE : ChatFormatting.GRAY);
 			String detailText = toggle.category() + (toggle.patchedIn().isBlank() ? "" : " · fixed in " + toggle.patchedIn())
-				+ (toggle.implemented() ? (toggle.inPreset() ? " · in preset" : "") : " · not built yet");
+				+ (toggle.implemented() ? "" : " · not built yet");
 			this.detail = Component.literal(detailText).withStyle(ChatFormatting.DARK_GRAY);
-			this.button = CycleButton.onOffBuilder(selection.contains(toggle.id()))
+			this.button = CycleButton.onOffBuilder(selection.contains(toggle.id()) || !toggle.implemented())
 				.displayOnlyValue()
 				.create(0, 0, 44, 20, this.name, (b, value) -> {
 					if (value) {
@@ -267,19 +267,21 @@ public class HistoryTogglesScreen extends Screen {
 			this.button.active = toggle.implemented();
 			List<FormattedCharSequence> lines = new ArrayList<>();
 			lines.add(Component.literal(toggle.name()).withStyle(ChatFormatting.YELLOW).getVisualOrderText());
+			lines.add(Component.literal("On: the fix is applied, as in today's game.").withStyle(ChatFormatting.GREEN).getVisualOrderText());
+			lines.add(Component.literal("Off brings back the old behavior:").withStyle(ChatFormatting.GOLD).getVisualOrderText());
 			lines.addAll(HistoryTogglesScreen.this.font.split(Component.literal(toggle.description()), 220));
 			if (!toggle.bugs().isBlank()) {
 				lines.add(Component.literal(toggle.bugs()).withStyle(ChatFormatting.GRAY).getVisualOrderText());
 			}
 			if (!toggle.implemented()) {
-				lines.add(Component.literal("Listed from the bug sheet. The code for this one isn't written yet.").withStyle(ChatFormatting.RED).getVisualOrderText());
+				lines.add(Component.literal("Always on for now: the old behavior isn't coded yet.").withStyle(ChatFormatting.RED).getVisualOrderText());
 			}
 			this.tooltip = lines;
 		}
 
 		@Override
 		void sync() {
-			boolean on = PendingSelection.current().contains(this.toggle.id());
+			boolean on = PendingSelection.current().contains(this.toggle.id()) || !this.toggle.implemented();
 			if (this.button.getValue() != on) {
 				this.button.setValue(on);
 			}

@@ -12,59 +12,78 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
 
-/** The toggles that are on in the world that is running now. Saved as historytoggles.json in the world folder. */
+/**
+ * Which fixes are on in the world that is running now. A toggle that is on applies that update's fix,
+ * as in the current game. A toggle that is off brings back the behavior from before the fix.
+ * Saved as historytoggles.json in the world folder.
+ */
 public final class WorldToggles {
 	private static final String FILE_NAME = "historytoggles.json";
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	private static volatile Set<String> enabled = Collections.emptySet();
+	/** Playable changes whose fix is off in this world, so the old behavior is back. */
+	private static volatile Set<String> oldBehavior = Collections.emptySet();
 
 	private WorldToggles() {
 	}
 
-	public static boolean isOn(String id) {
-		return enabled.contains(id);
+	/** True when this change's fix is turned off, so the mod should bring back the old behavior. */
+	public static boolean isOld(String id) {
+		return oldBehavior.contains(id);
 	}
 
 	static void onServerStarting(MinecraftServer server) {
 		Path file = server.getWorldPath(LevelResource.ROOT).resolve(FILE_NAME);
-		Set<String> ids;
+		Set<String> fixesOff;
 		if (Files.exists(file)) {
-			ids = read(file);
+			fixesOff = read(file);
 		} else {
 			Set<String> pending = PendingSelection.take();
-			ids = pending != null ? pending : ToggleRegistry.presetIds();
-			write(file, ids);
+			fixesOff = new LinkedHashSet<>();
+			for (Toggle t : ToggleRegistry.all()) {
+				boolean on = pending != null ? pending.contains(t.id()) : t.inPreset();
+				if (t.implemented() && !on) {
+					fixesOff.add(t.id());
+				}
+			}
 		}
-		enabled = Collections.unmodifiableSet(ids);
-		HistoryToggles.LOGGER.info("History Toggles on in this world: {}", ids);
+		// Stored as the fixes that are off, so changes added in later versions of the mod start with their fix on.
+		write(file, fixesOff);
+		oldBehavior = Collections.unmodifiableSet(fixesOff);
+		HistoryToggles.LOGGER.info("History Toggles: old behavior back in this world for {}", fixesOff);
 	}
 
 	static void onServerStopped() {
-		enabled = Collections.emptySet();
+		oldBehavior = Collections.emptySet();
 	}
 
 	private static Set<String> read(Path file) {
 		Set<String> ids = new HashSet<>();
 		try {
 			JsonObject root = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
-			for (JsonElement e : root.getAsJsonArray("enabled")) {
-				ids.add(e.getAsString());
+			// 0.1.0 and 0.2.0 saved the old behaviors that were back under "enabled", which is the same list.
+			String key = root.has("fixesOff") ? "fixesOff" : "enabled";
+			if (root.has(key)) {
+				for (JsonElement e : root.getAsJsonArray(key)) {
+					ids.add(e.getAsString());
+				}
 			}
 		} catch (Exception e) {
-			HistoryToggles.LOGGER.error("Could not read {}, so no history toggles are on", file, e);
+			HistoryToggles.LOGGER.error("Could not read {}, so every fix stays on", file, e);
 		}
 		return ids;
 	}
 
-	private static void write(Path file, Set<String> ids) {
+	private static void write(Path file, Set<String> fixesOff) {
 		JsonObject root = new JsonObject();
+		root.addProperty("format", 2);
 		JsonArray array = new JsonArray();
-		ids.stream().sorted().forEach(array::add);
-		root.add("enabled", array);
+		fixesOff.stream().sorted().forEach(array::add);
+		root.add("fixesOff", array);
 		try {
 			Files.writeString(file, GSON.toJson(root), StandardCharsets.UTF_8);
 		} catch (IOException e) {

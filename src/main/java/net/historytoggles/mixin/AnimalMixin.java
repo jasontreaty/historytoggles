@@ -16,7 +16,7 @@ public abstract class AnimalMixin {
 	private void historytoggles$cowMooshroom(Animal partner, CallbackInfoReturnable<Boolean> cir) {
 		Animal self = (Animal) (Object) this;
 		boolean mixedPair = (self instanceof Cow && partner instanceof MushroomCow) || (self instanceof MushroomCow && partner instanceof Cow);
-		if (mixedPair && WorldToggles.isOn(Toggles.COW_MOOSHROOM_BREEDING)) {
+		if (mixedPair && WorldToggles.isOld(Toggles.COW_MOOSHROOM_BREEDING)) {
 			cir.setReturnValue(self.isInLove() && partner.isInLove());
 		}
 	}

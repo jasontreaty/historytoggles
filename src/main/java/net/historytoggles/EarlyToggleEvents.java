@@ -20,7 +20,7 @@ final class EarlyToggleEvents {
 	static void register() {
 		// Classic: TNT broken in Survival just disappears.
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
-			if (state.is(Blocks.TNT) && !player.isCreative() && WorldToggles.isOn(Toggles.TNT_VANISHES)) {
+			if (state.is(Blocks.TNT) && !player.isCreative() && WorldToggles.isOld(Toggles.TNT_VANISHES)) {
 				level.removeBlock(pos, false);
 				return false;
 			}
@@ -34,7 +34,7 @@ final class EarlyToggleEvents {
 		if (server.getTickCount() % 20 != 0) {
 			return;
 		}
-		boolean on = WorldToggles.isOn(Toggles.INFINITE_REACH);
+		boolean on = WorldToggles.isOld(Toggles.INFINITE_REACH);
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			apply(player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE), on);
 			apply(player.getAttribute(Attributes.ENTITY_INTERACTION_RANGE), on);

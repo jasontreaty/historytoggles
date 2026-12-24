@@ -22,9 +22,9 @@ public abstract class BlockStateBaseMixin {
 	@Inject(method = "isValidSpawn", at = @At("HEAD"), cancellable = true)
 	private void historytoggles$oldSpawnBlocks(BlockGetter level, BlockPos pos, EntityType<?> type, CallbackInfoReturnable<Boolean> cir) {
 		Block block = this.getBlock();
-		if (block == Blocks.HONEY_BLOCK && WorldToggles.isOn(Toggles.HONEY_SPAWNS)) {
+		if (block == Blocks.HONEY_BLOCK && WorldToggles.isOld(Toggles.HONEY_SPAWNS)) {
 			cir.setReturnValue(true);
-		} else if (block == Blocks.MOVING_PISTON && WorldToggles.isOn(Toggles.MOVING_BLOCK_SPAWNS)) {
+		} else if (block == Blocks.MOVING_PISTON && WorldToggles.isOld(Toggles.MOVING_BLOCK_SPAWNS)) {
 			cir.setReturnValue(true);
 		}
 	}
