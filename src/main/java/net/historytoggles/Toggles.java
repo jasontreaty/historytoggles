@@ -60,6 +60,7 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String ZERO_TICK_FARMS = "mc-113809";
 	public static final String XP_IGNORES_MOB_LOOT_RULE = "mc-8510";
 	public static final String UNBREAKABLE_STEERING_STICKS = "mc-112630";
 	public static final String SLEEP_ALWAYS_RESETS_WEATHER = "mc-63340";
@@ -109,6 +110,7 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(ZERO_TICK_FARMS, "Zero-tick farms work: a scheduled tick also grows sugar cane, cactus, bamboo and chorus flowers, as before 20w12a (1.16).");
 		DESCRIPTIONS.put(XP_IGNORES_MOB_LOOT_RULE, "Mobs still drop XP with doMobLoot off, as before 13w05a (1.5).");
 		DESCRIPTIONS.put(UNBREAKABLE_STEERING_STICKS, "Carrots and warped fungus on a stick never break, as before 20w06a (1.16).");
 		DESCRIPTIONS.put(SLEEP_ALWAYS_RESETS_WEATHER, "Sleeping resets the rain timer even when it isn't raining, as before 21w44a (1.18).");

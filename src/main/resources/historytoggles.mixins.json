@@ -54,7 +54,8 @@
     "SpreadingSnowyBlockMixin",
     "SmallFireballMixin",
     "FoodOnAStickItemMixin",
-    "ServerLevelMixin"
+    "ServerLevelMixin",
+    "ZeroTickMixin"
   ],
   "injectors": {
     "defaultRequire": 1
