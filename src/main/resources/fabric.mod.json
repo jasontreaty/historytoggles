@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "historytoggles",
+	"version": "${version}",
+	"name": "History Toggles",
+	"description": "Bring back fixed bugs and exploits from Minecraft's history, chosen per world on the world creation screen.",
+	"authors": ["Levi"],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/historytoggles/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["net.historytoggles.HistoryToggles"],
+		"client": ["net.historytoggles.client.HistoryTogglesClient"]
+	},
+	"mixins": [
+		"historytoggles.mixins.json",
+		{ "config": "historytoggles.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
