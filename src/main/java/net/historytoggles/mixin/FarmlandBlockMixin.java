@@ -24,4 +24,12 @@ public abstract class FarmlandBlockMixin {
 			((FarmlandBlock) (Object) this).turnToBaseBlock(entity, state, level, pos);
 		}
 	}
+
+	@org.spongepowered.asm.mixin.injection.Redirect(method = "fallOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/gamerules/GameRules;get(Lnet/minecraft/world/level/gamerules/GameRule;)Ljava/lang/Object;"))
+	private Object historytoggles$trampleAnyway(GameRules rules, net.minecraft.world.level.gamerules.GameRule<?> rule) {
+		if (rule == GameRules.MOB_GRIEFING && WorldToggles.isOld(Toggles.MOBS_TRAMPLE_DESPITE_GRIEFING)) {
+			return Boolean.TRUE;
+		}
+		return rules.get(rule);
+	}
 }

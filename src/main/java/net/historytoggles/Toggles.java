@@ -60,6 +60,9 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String MOBS_TRAMPLE_DESPITE_GRIEFING = "mc-256";
+	public static final String MILK_BABY_COWS = "mc-63370";
+	public static final String GRASS_LIVES_UNDERWATER = "mc-130137";
 	public static final String JUMP_BOOST_NO_FALL_HELP = "mc-268";
 	public static final String TOTEM_NOT_USED_UP = "mc-108348";
 	public static final String PASSIVE_SPAWN_EGGS_KEPT = "mc-3501";
@@ -99,6 +102,9 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(MOBS_TRAMPLE_DESPITE_GRIEFING, "Mobs trample farmland even with mobGriefing off, as in the 12w49a snapshot (1.4.6).");
+		DESCRIPTIONS.put(MILK_BABY_COWS, "Baby cows can be milked, as before 1.8.");
+		DESCRIPTIONS.put(GRASS_LIVES_UNDERWATER, "Grass and mycelium don't turn to dirt underwater, as before 20w12a (1.16).");
 		DESCRIPTIONS.put(JUMP_BOOST_NO_FALL_HELP, "Jump Boost doesn't reduce fall damage, as before 14w32a (1.8).");
 		DESCRIPTIONS.put(TOTEM_NOT_USED_UP, "A Totem of Undying isn't used up when it saves you, as in the 16w39 snapshots (1.11).");
 		DESCRIPTIONS.put(PASSIVE_SPAWN_EGGS_KEPT, "Spawn eggs for passive mobs aren't used up, as in the 12w49a snapshot (1.4.6).");

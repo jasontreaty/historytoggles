@@ -49,7 +49,9 @@
     "DoublePlantBlockMixin",
     "PistonBaseBlockMixin",
     "MinecartTNTMixin",
-    "SpawnEggItemMixin"
+    "SpawnEggItemMixin",
+    "AbstractCowMixin",
+    "SpreadingSnowyBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1
