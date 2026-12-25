@@ -36,7 +36,6 @@
  "farmland_destroyed_by_items_and_particles": "Old farmland code; planned for the farming batch.",
  "powered_rails_not_turning_off": "Old rail code; planned for the redstone batch.",
  "nether_portal_duplication": "The wiki page doesn't say how this dupe worked.",
- "creepers_exploding_after_they_die": "Planned for a later batch.",
  "villagers_opening_iron_doors": "Villagers now use a door tag instead of a wood check; planned for a later batch.",
  "interacting_with_entities_through_blocks_in_crea": "Creative only; planned for a later batch.",
  "hitting_a_burning_block_destroying_blocks": "Planned for a later batch.",
@@ -443,5 +442,7 @@
  "mc-229299": "Natural axolotl colors are set by data when the game starts.",
  "mc-297264": "Cat variants are chosen by data when the game starts.",
  "shields_blocking_cactus_lava_and_berry_bush_dama": "What shields block is set by damage type tags when the game starts.",
- "mc-1079": "Mob drops are set by loot tables when the game starts."
+ "mc-1079": "Mob drops are set by loot tables when the game starts.",
+ "mc-29559": "Block drops are set by loot tables when the game starts.",
+ "mc-9164": "What chickens breed with is set by item tags when the game starts."
 }

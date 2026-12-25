@@ -17,4 +17,9 @@ public abstract class CreeperMixin {
 			stack.shrink(amount);
 		}
 	}
+
+	@Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/Creeper;isAlive()Z"))
+	private boolean historytoggles$explodeWhileDying(Creeper creeper) {
+		return creeper.isAlive() || (!creeper.isRemoved() && creeper.getSwellDir() > 0 && WorldToggles.isOld(Toggles.DEAD_CREEPERS_EXPLODE));
+	}
 }

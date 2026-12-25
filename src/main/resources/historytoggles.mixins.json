@@ -62,7 +62,9 @@
     "WallBlockMixin",
     "AbstractSkeletonMixin",
     "PanicGoalMixin",
-    "BoatItemMixin"
+    "BoatItemMixin",
+    "WolfMixin",
+    "ServerPlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -60,6 +60,10 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String WOLVES_ATTACK_HORSES = "mc-22879";
+	public static final String BREEDING_XP_IGNORES_LOOT_RULE = "mc-28400";
+	public static final String ENCHANT_SEED_RESETS_ON_DEATH = "mc-64082";
+	public static final String DEAD_CREEPERS_EXPLODE = "creepers_exploding_after_they_die";
 	public static final String NO_TNT_FROM_ABOVE_ARROWS = "mc-541";
 	public static final String LOW_WALLS = "mc-1745";
 	public static final String SKELETONS_ALWAYS_LOOT = "mc-3003";
@@ -123,6 +127,10 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(WOLVES_ATTACK_HORSES, "Tame wolves attack tamed horses, as before 1.6.2.");
+		DESCRIPTIONS.put(BREEDING_XP_IGNORES_LOOT_RULE, "Breeding gives XP even with doMobLoot off, as before 13w37a (1.7).");
+		DESCRIPTIONS.put(ENCHANT_SEED_RESETS_ON_DEATH, "Your enchanting table offers reroll when you die, as before 1.8.1.");
+		DESCRIPTIONS.put(DEAD_CREEPERS_EXPLODE, "A creeper that was about to blow can still explode while dying, as before 12w06a (1.2).");
 		DESCRIPTIONS.put(NO_TNT_FROM_ABOVE_ARROWS, "Flaming arrows don't light TNT when they hit its top, as before 1.4.4.");
 		DESCRIPTIONS.put(LOW_WALLS, "Walls are only one block high for collision, so you can jump over them, as before 1.4.4.");
 		DESCRIPTIONS.put(SKELETONS_ALWAYS_LOOT, "Every skeleton picks up items, as before 1.4.6.");

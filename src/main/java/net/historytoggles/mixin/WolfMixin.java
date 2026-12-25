@@ -1,0 +1,21 @@
+package net.historytoggles.mixin;
+
+import net.historytoggles.Toggles;
+import net.historytoggles.WorldToggles;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.entity.animal.wolf.Wolf;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(Wolf.class)
+public abstract class WolfMixin {
+	@Inject(method = "wantsToAttack", at = @At("RETURN"), cancellable = true)
+	private void historytoggles$attackHorses(LivingEntity target, LivingEntity owner, CallbackInfoReturnable<Boolean> cir) {
+		if (!cir.getReturnValueZ() && target instanceof AbstractHorse horse && horse.isTamed() && WorldToggles.isOld(Toggles.WOLVES_ATTACK_HORSES)) {
+			cir.setReturnValue(true);
+		}
+	}
+}

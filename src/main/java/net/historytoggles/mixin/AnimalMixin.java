@@ -20,4 +20,12 @@ public abstract class AnimalMixin {
 			cir.setReturnValue(self.isInLove() && partner.isInLove());
 		}
 	}
+
+	@org.spongepowered.asm.mixin.injection.Redirect(method = "finalizeSpawnChildFromBreeding", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/gamerules/GameRules;get(Lnet/minecraft/world/level/gamerules/GameRule;)Ljava/lang/Object;"))
+	private Object historytoggles$breedingXp(net.minecraft.world.level.gamerules.GameRules rules, net.minecraft.world.level.gamerules.GameRule<?> rule) {
+		if (rule == net.minecraft.world.level.gamerules.GameRules.MOB_DROPS && WorldToggles.isOld(Toggles.BREEDING_XP_IGNORES_LOOT_RULE)) {
+			return Boolean.TRUE;
+		}
+		return rules.get(rule);
+	}
 }
