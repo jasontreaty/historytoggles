@@ -60,6 +60,9 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String END_NETHER_PORTALS = "mc-7169";
+	public static final String SKELETON_TRAPS_IGNORE_RULE = "mc-89064";
+	public static final String WOLVES_ATTACK_TAMED_CATS = "mc-109663";
 	public static final String FARMLAND_SAPLING_BONEMEAL = "mc-4482";
 	public static final String ADULTS_FOLLOW_PARENTS = "mc-40615";
 	public static final String ENDERMAN_PLACE_ANYWHERE = "mc-5860";
@@ -141,6 +144,9 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(END_NETHER_PORTALS, "Nether portals can be lit in the End, as before 15w45a (1.9).");
+		DESCRIPTIONS.put(SKELETON_TRAPS_IGNORE_RULE, "Lightning can spawn skeleton horse traps even with mob spawning off, as before 16w32a (1.11).");
+		DESCRIPTIONS.put(WOLVES_ATTACK_TAMED_CATS, "Tamed wolves attack tamed cats, as before 17w15a (1.12).");
 		DESCRIPTIONS.put(FARMLAND_SAPLING_BONEMEAL, "Bone meal doesn't grow saplings planted on farmland, as before 1.7.2.");
 		DESCRIPTIONS.put(ADULTS_FOLLOW_PARENTS, "Baby animals keep following their parent after they grow up, as before 14w17a (1.8).");
 		DESCRIPTIONS.put(ENDERMAN_PLACE_ANYWHERE, "Endermen can put blocks down where they couldn't normally stay, like cactus next to other blocks, as before 1.8-pre1.");

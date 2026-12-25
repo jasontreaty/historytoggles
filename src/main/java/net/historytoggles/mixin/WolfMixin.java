@@ -25,4 +25,11 @@ public abstract class WolfMixin {
 			cir.setReturnValue(true);
 		}
 	}
+
+	@Inject(method = "wantsToAttack", at = @At("RETURN"), cancellable = true)
+	private void historytoggles$tamedCats(net.minecraft.world.entity.LivingEntity target, net.minecraft.world.entity.LivingEntity owner, CallbackInfoReturnable<Boolean> cir) {
+		if (!cir.getReturnValueZ() && target instanceof net.minecraft.world.entity.animal.feline.Cat && WorldToggles.isOld(Toggles.WOLVES_ATTACK_TAMED_CATS)) {
+			cir.setReturnValue(true);
+		}
+	}
 }

@@ -72,7 +72,8 @@
     "MonsterLootMixin",
     "SaplingBlockMixin",
     "FollowParentGoalMixin",
-    "EndermanLeaveBlockGoalMixin"
+    "EndermanLeaveBlockGoalMixin",
+    "BaseFireBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1
