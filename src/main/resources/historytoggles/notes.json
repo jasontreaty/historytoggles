@@ -452,5 +452,10 @@
  "mc-92776": "Can't come back: this is set in loot table data files that load when the game starts.",
  "mc-91383": "Can't come back: this is set in loot table data files that load when the game starts.",
  "mc-36927": "Can't come back: this is set in loot table data files that load when the game starts.",
- "mc-150969": "Can't come back: which mobs the wither leaves alone is set in an entity tag data file that loads when the game starts."
+ "mc-150969": "Can't come back: which mobs the wither leaves alone is set in an entity tag data file that loads when the game starts.",
+ "mc-61821": "Can't come back: this is set in loot table data files that load when the game starts.",
+ "mc-1875": "Can't come back: this is set in loot table data files that load when the game starts.",
+ "mc-4488": "Can't come back: this is set in loot table data files that load when the game starts.",
+ "mc-130786": "Can't come back: this is set in loot table data files that load when the game starts.",
+ "mc-92759": "Can't come back: this is set in loot table data files that load when the game starts."
 }

@@ -60,6 +60,7 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String ARROWS_LIGHT_WET_CAMPFIRES = "mc-151365";
 	public static final String ENDERMEN_PLACE_ON_BEDROCK = "endermen_placing_held_blocks_on_bedrock";
 	public static final String MINECARTS_SURVIVE_LAVA = "mc-173526";
 	public static final String FURNACE_BREAK_NO_XP = "mc-1601";
@@ -152,6 +153,7 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(ARROWS_LIGHT_WET_CAMPFIRES, "Flaming arrows can light waterlogged campfires, as before 1.14.2.");
 		DESCRIPTIONS.put(ENDERMEN_PLACE_ON_BEDROCK, "Endermen can put their held block down on bedrock, as before 1.16.2-pre1.");
 		DESCRIPTIONS.put(MINECARTS_SURVIVE_LAVA, "Minecarts don't burn up in lava, as before 20w27a (1.16).");
 		DESCRIPTIONS.put(FURNACE_BREAK_NO_XP, "Breaking a furnace gives no XP for what it smelted, as before 20w17a (1.16).");
