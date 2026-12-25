@@ -18,4 +18,11 @@ public abstract class ServerPlayerMixin {
 			((ServerPlayer) (Object) this).onEnchantmentPerformed(ItemStack.EMPTY, 0);
 		}
 	}
+
+	@Inject(method = "triggerDimensionChangeTriggers", at = @At("HEAD"))
+	private void historytoggles$clearEffects(net.minecraft.server.level.ServerLevel oldLevel, CallbackInfo ci) {
+		if (WorldToggles.isOld(Toggles.PORTALS_CLEAR_EFFECTS)) {
+			((ServerPlayer) (Object) this).removeAllEffects();
+		}
+	}
 }

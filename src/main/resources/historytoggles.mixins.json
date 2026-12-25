@@ -65,7 +65,9 @@
     "BoatItemMixin",
     "WolfMixin",
     "ServerPlayerMixin",
-    "FloatingRedstoneMixin"
+    "FloatingRedstoneMixin",
+    "VehicleEntityMixin",
+    "AbstractGolemMixin"
   ],
   "injectors": {
     "defaultRequire": 1

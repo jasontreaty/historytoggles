@@ -60,6 +60,12 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String WHEAT_WHILE_IN_LOVE = "mc-562";
+	public static final String PETS_DESPAWN = "mc-1407";
+	public static final String DRAGON_SWORD_DURABILITY = "mc-5588";
+	public static final String CREATIVE_VEHICLE_DROPS = "mc-2503";
+	public static final String PORTALS_CLEAR_EFFECTS = "mc-3668";
+	public static final String VILLAGE_GOLEMS_DESPAWN = "mc-67538";
 	public static final String FLOATING_REDSTONE = "floating_redstone_on_top_of_trapdoors";
 	public static final String WOLVES_ATTACK_HORSES = "mc-22879";
 	public static final String BREEDING_XP_IGNORES_LOOT_RULE = "mc-28400";
@@ -128,6 +134,12 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(WHEAT_WHILE_IN_LOVE, "Feeding an animal that's already in love still uses up the food, as before 13w04a (1.5).");
+		DESCRIPTIONS.put(PETS_DESPAWN, "Tamed wolves can despawn when you're far away, as before 13w17a (1.6).");
+		DESCRIPTIONS.put(DRAGON_SWORD_DURABILITY, "Weapons don't lose durability when hitting the ender dragon, as before 13w09c (1.5).");
+		DESCRIPTIONS.put(CREATIVE_VEHICLE_DROPS, "Boats and minecarts broken in Creative drop as items, as before 13w04a (1.5).");
+		DESCRIPTIONS.put(PORTALS_CLEAR_EFFECTS, "Going to another dimension removes your potion effects, as before 14w04a (1.8).");
+		DESCRIPTIONS.put(VILLAGE_GOLEMS_DESPAWN, "Iron golems that weren't built by a player can despawn, as before 1.8.");
 		DESCRIPTIONS.put(FLOATING_REDSTONE, "Redstone dust, repeaters and comparators stay put when the block under them changes shape, like a trapdoor opening, and only pop off on a real block update, as before 23w35a (1.20.2).");
 		DESCRIPTIONS.put(WOLVES_ATTACK_HORSES, "Tame wolves attack tamed horses, as before 1.6.2.");
 		DESCRIPTIONS.put(BREEDING_XP_IGNORES_LOOT_RULE, "Breeding gives XP even with doMobLoot off, as before 13w37a (1.7).");

@@ -444,5 +444,6 @@
  "shields_blocking_cactus_lava_and_berry_bush_dama": "What shields block is set by damage type tags when the game starts.",
  "mc-1079": "Mob drops are set by loot tables when the game starts.",
  "mc-29559": "Block drops are set by loot tables when the game starts.",
- "mc-9164": "What chickens breed with is set by item tags when the game starts."
+ "mc-9164": "What chickens breed with is set by item tags when the game starts.",
+ "mc-188": "Already how 26.4.1 works: with fire spread turned off, fire never burns out."
 }
