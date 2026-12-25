@@ -64,7 +64,8 @@
     "PanicGoalMixin",
     "BoatItemMixin",
     "WolfMixin",
-    "ServerPlayerMixin"
+    "ServerPlayerMixin",
+    "FloatingRedstoneMixin"
   ],
   "injectors": {
     "defaultRequire": 1
