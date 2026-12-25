@@ -60,6 +60,7 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String UNLIMITED_FISHING_LINE = "mc-109255";
 	public static final String LIGHTNING_BREAKS_ARMOR_STANDS = "mc-38307";
 	public static final String INVULNERABLE_BOATS_BREAK = "mc-18995";
 	public static final String ENDERMEN_TAKE_THROUGH_WALLS = "mc-39098";
@@ -147,6 +148,7 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(UNLIMITED_FISHING_LINE, "Fishing line never snaps however far away the bobber gets, as before 16w44a (1.11).");
 		DESCRIPTIONS.put(LIGHTNING_BREAKS_ARMOR_STANDS, "Lightning sets armor stands on fire and damages them, as before 15w49a (1.9).");
 		DESCRIPTIONS.put(INVULNERABLE_BOATS_BREAK, "Boats and minecarts marked Invulnerable can still be broken, as before 1.9.2.");
 		DESCRIPTIONS.put(ENDERMEN_TAKE_THROUGH_WALLS, "Endermen can pick up blocks through walls, as before 15w49a (1.9).");

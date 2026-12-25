@@ -75,7 +75,8 @@
     "EndermanLeaveBlockGoalMixin",
     "BaseFireBlockMixin",
     "ArmorStandMixin",
-    "EndermanTakeBlockGoalMixin"
+    "EndermanTakeBlockGoalMixin",
+    "FishingHookMixin"
   ],
   "injectors": {
     "defaultRequire": 1
