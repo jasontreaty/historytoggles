@@ -73,7 +73,9 @@
     "SaplingBlockMixin",
     "FollowParentGoalMixin",
     "EndermanLeaveBlockGoalMixin",
-    "BaseFireBlockMixin"
+    "BaseFireBlockMixin",
+    "ArmorStandMixin",
+    "EndermanTakeBlockGoalMixin"
   ],
   "injectors": {
     "defaultRequire": 1

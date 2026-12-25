@@ -23,4 +23,12 @@ public abstract class VehicleEntityMixin {
 			vehicle.discard();
 		}
 	}
+
+	@com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/vehicle/VehicleEntity;isInvulnerableToBase(Lnet/minecraft/world/damagesource/DamageSource;)Z"))
+	private boolean historytoggles$invulnerableBreaks(VehicleEntity vehicle, DamageSource source, com.llamalad7.mixinextras.injector.wrapoperation.Operation<Boolean> original) {
+		if (WorldToggles.isOld(Toggles.INVULNERABLE_BOATS_BREAK)) {
+			return false;
+		}
+		return original.call(vehicle, source);
+	}
 }
