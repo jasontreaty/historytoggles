@@ -69,7 +69,10 @@
     "VehicleEntityMixin",
     "AbstractGolemMixin",
     "NetherPortalBlockMixin",
-    "MonsterLootMixin"
+    "MonsterLootMixin",
+    "SaplingBlockMixin",
+    "FollowParentGoalMixin",
+    "EndermanLeaveBlockGoalMixin"
   ],
   "injectors": {
     "defaultRequire": 1
