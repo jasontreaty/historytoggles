@@ -18,4 +18,11 @@ public abstract class WolfMixin {
 			cir.setReturnValue(true);
 		}
 	}
+
+	@Inject(method = "canBeLeashed", at = @At("HEAD"), cancellable = true)
+	private void historytoggles$leashAngry(CallbackInfoReturnable<Boolean> cir) {
+		if (WorldToggles.isOld(Toggles.LEASH_ANGRY_WOLVES)) {
+			cir.setReturnValue(true);
+		}
+	}
 }

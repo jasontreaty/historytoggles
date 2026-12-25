@@ -67,7 +67,9 @@
     "ServerPlayerMixin",
     "FloatingRedstoneMixin",
     "VehicleEntityMixin",
-    "AbstractGolemMixin"
+    "AbstractGolemMixin",
+    "NetherPortalBlockMixin",
+    "MonsterLootMixin"
   ],
   "injectors": {
     "defaultRequire": 1

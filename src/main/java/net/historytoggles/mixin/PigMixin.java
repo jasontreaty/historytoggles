@@ -25,4 +25,16 @@ public abstract class PigMixin {
 		}
 		return piglin;
 	}
+
+	@Inject(method = "thunderHit", at = @At("TAIL"))
+	private void historytoggles$swordless(net.minecraft.server.level.ServerLevel level, net.minecraft.world.entity.LightningBolt bolt, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		Pig self = (Pig) (Object) this;
+		if (self.isRemoved() && WorldToggles.isOld(Toggles.SWORDLESS_LIGHTNING_PIGMEN)) {
+			for (net.minecraft.world.entity.monster.zombie.ZombifiedPiglin p : level.getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.class, self.getBoundingBox().inflate(0.5))) {
+				if (p.tickCount == 0) {
+					p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+				}
+			}
+		}
+	}
 }
