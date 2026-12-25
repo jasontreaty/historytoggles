@@ -76,7 +76,10 @@
     "BaseFireBlockMixin",
     "ArmorStandMixin",
     "EndermanTakeBlockGoalMixin",
-    "FishingHookMixin"
+    "FishingHookMixin",
+    "MinecartLavaMixin",
+    "AbstractFurnaceBlockEntityMixin",
+    "SnowGolemMixin"
   ],
   "injectors": {
     "defaultRequire": 1

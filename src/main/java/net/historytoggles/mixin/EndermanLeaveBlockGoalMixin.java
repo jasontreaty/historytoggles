@@ -15,4 +15,12 @@ public abstract class EndermanLeaveBlockGoalMixin {
 	private boolean historytoggles$anywhere(BlockState carried, LevelReader level, BlockPos pos) {
 		return WorldToggles.isOld(Toggles.ENDERMAN_PLACE_ANYWHERE) || carried.canSurvive(level, pos);
 	}
+
+	@Redirect(method = "canPlaceBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Ljava/lang/Object;)Z"))
+	private boolean historytoggles$bedrock(BlockState state, Object block) {
+		if (block == net.minecraft.world.level.block.Blocks.BEDROCK && WorldToggles.isOld(Toggles.ENDERMEN_PLACE_ON_BEDROCK)) {
+			return false;
+		}
+		return state.is((net.minecraft.world.level.block.Block) block);
+	}
 }
