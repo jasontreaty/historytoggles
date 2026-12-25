@@ -58,7 +58,11 @@
     "ZeroTickMixin",
     "VillagerMixin",
     "CollectingNeighborUpdaterMixin",
-    "ServerCommonPacketListenerImplMixin"
+    "ServerCommonPacketListenerImplMixin",
+    "WallBlockMixin",
+    "AbstractSkeletonMixin",
+    "PanicGoalMixin",
+    "BoatItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1

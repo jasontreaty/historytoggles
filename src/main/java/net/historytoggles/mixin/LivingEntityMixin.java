@@ -57,4 +57,9 @@ public abstract class LivingEntityMixin {
 		}
 		return rules.get(rule);
 	}
+
+	@org.spongepowered.asm.mixin.injection.Redirect(method = "baseTick", at = @At(value = "FIELD", target = "Lnet/minecraft/world/entity/player/Abilities;invulnerable:Z"))
+	private boolean historytoggles$creativeDrowns(net.minecraft.world.entity.player.Abilities abilities) {
+		return abilities.invulnerable && !WorldToggles.isOld(Toggles.CREATIVE_DROWNING);
+	}
 }

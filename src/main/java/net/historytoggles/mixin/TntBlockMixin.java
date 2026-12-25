@@ -39,4 +39,12 @@ public abstract class TntBlockMixin {
 			stack.hurtAndBreak(amount, user, slot);
 		}
 	}
+
+	@Inject(method = "onProjectileHit", at = @At("HEAD"), cancellable = true)
+	private void historytoggles$noTopHits(net.minecraft.world.level.Level level, net.minecraft.world.level.block.state.BlockState state,
+			net.minecraft.world.phys.BlockHitResult hit, net.minecraft.world.entity.projectile.Projectile projectile, CallbackInfo ci) {
+		if (hit.getDirection() == net.minecraft.core.Direction.UP && WorldToggles.isOld(Toggles.NO_TNT_FROM_ABOVE_ARROWS)) {
+			ci.cancel();
+		}
+	}
 }

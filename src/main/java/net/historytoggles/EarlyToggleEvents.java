@@ -18,6 +18,12 @@ final class EarlyToggleEvents {
 	}
 
 	static void register() {
+		// Before 12w50a an anvil applied any enchanted book to any item.
+		net.fabricmc.fabric.api.item.v1.EnchantmentEvents.ALLOW_ENCHANTING.register((enchantment, target, context) ->
+			context == net.fabricmc.fabric.api.item.v1.EnchantingContext.ACCEPTABLE && WorldToggles.isOld(Toggles.ANVIL_ANY_ENCHANT)
+				? net.fabricmc.fabric.api.util.TriState.TRUE
+				: net.fabricmc.fabric.api.util.TriState.DEFAULT);
+
 		// Classic: TNT broken in Survival just disappears.
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
 			if (state.is(Blocks.TNT) && !player.isCreative() && WorldToggles.isOld(Toggles.TNT_VANISHES)) {

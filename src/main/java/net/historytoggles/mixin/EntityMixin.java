@@ -32,4 +32,11 @@ public abstract class EntityMixin {
 			cir.setReturnValue(false);
 		}
 	}
+
+	@Inject(method = "canUsePortal", at = @At("HEAD"), cancellable = true)
+	private void historytoggles$noCartPortals(boolean ignorePassenger, CallbackInfoReturnable<Boolean> cir) {
+		if ((Object) this instanceof net.minecraft.world.entity.vehicle.minecart.AbstractMinecart && WorldToggles.isOld(Toggles.NO_MINECART_PORTALS)) {
+			cir.setReturnValue(false);
+		}
+	}
 }

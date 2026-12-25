@@ -65,7 +65,7 @@
  "mining_progress_carrying_over_to_the_next_block": "Client mining code; planned for a later batch.",
  "kill_not_killing_while_holding_a_block": "Command only.",
  "unremovable_glitched_anvil_entity": "Planned for a later batch.",
- "fire_aspect_burning_players_with_pvp_off": "Planned for a later batch.",
+ "fire_aspect_burning_players_with_pvp_off": "Enchantment effects are set by data when the game starts.",
  "mob_spawners_spawning_too_quickly": "The wiki page doesn't give the old spawner timing.",
  "repeaters_stuck_on": "Planned for the redstone batch.",
  "mc-27": "Planned for a later batch.",
@@ -442,5 +442,6 @@
  "mc-4378": "Which blocks need a tool to drop is set when the game starts.",
  "mc-229299": "Natural axolotl colors are set by data when the game starts.",
  "mc-297264": "Cat variants are chosen by data when the game starts.",
- "shields_blocking_cactus_lava_and_berry_bush_dama": "What shields block is set by damage type tags when the game starts."
+ "shields_blocking_cactus_lava_and_berry_bush_dama": "What shields block is set by damage type tags when the game starts.",
+ "mc-1079": "Mob drops are set by loot tables when the game starts."
 }
