@@ -460,5 +460,16 @@
  "mc-92759": "Can't come back: this is set in loot table data files that load when the game starts.",
  "mc-262006": "Can't come back: which blocks keep farmland wet is set in a block tag data file that loads when the game starts.",
  "mc-216362": "Can't come back: item components come from data that loads when the game starts.",
- "mc-251027": "Can't come back: which damage helmets reduce is set in a damage type tag data file that loads when the game starts."
+ "mc-251027": "Can't come back: which damage helmets reduce is set in a damage type tag data file that loads when the game starts.",
+ "mc-2447": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
+ "mc-245": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
+ "mc-396": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
+ "mc-2118": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
+ "mc-333": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
+ "mc-4069": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
+ "mc-2776": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
+ "mc-1346": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
+ "mc-2458": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
+ "mc-161": "Can't come back: this came from old world generation, which would only change newly generated chunks and can't be swapped back in.",
+ "mc-734": "Can't come back: this came from old world generation, which would only change newly generated chunks and can't be swapped back in."
 }

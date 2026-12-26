@@ -82,7 +82,9 @@
     "SnowGolemMixin",
     "CampfireBlockMixin",
     "BlockBehaviourExplosionMixin",
-    "ArrowMixin"
+    "ArrowMixin",
+    "DiodeBlockMixin",
+    "EndermanMixin"
   ],
   "injectors": {
     "defaultRequire": 1
