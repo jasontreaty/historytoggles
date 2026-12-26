@@ -60,6 +60,7 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String TIPPED_ARROWS_KEEP_EFFECT = "mc-118890";
 	public static final String EXPLODED_ORES_NO_XP = "mc-176840";
 	public static final String WITHER_TAKES_EFFECTS = "mc-226948";
 	public static final String ARROWS_LIGHT_WET_CAMPFIRES = "mc-151365";
@@ -155,6 +156,7 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(TIPPED_ARROWS_KEEP_EFFECT, "Tipped arrows stuck in the ground keep their effect however long they sit there, as before 24w10a (1.20.5).");
 		DESCRIPTIONS.put(EXPLODED_ORES_NO_XP, "Ores and spawners blown up by a player's explosion drop no XP, as before 22w17a (1.19).");
 		DESCRIPTIONS.put(WITHER_TAKES_EFFECTS, "The wither can be given potion effects, as before 1.17.1.");
 		DESCRIPTIONS.put(ARROWS_LIGHT_WET_CAMPFIRES, "Flaming arrows can light waterlogged campfires, as before 1.14.2.");

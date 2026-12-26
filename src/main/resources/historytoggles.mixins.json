@@ -81,7 +81,8 @@
     "AbstractFurnaceBlockEntityMixin",
     "SnowGolemMixin",
     "CampfireBlockMixin",
-    "BlockBehaviourExplosionMixin"
+    "BlockBehaviourExplosionMixin",
+    "ArrowMixin"
   ],
   "injectors": {
     "defaultRequire": 1
