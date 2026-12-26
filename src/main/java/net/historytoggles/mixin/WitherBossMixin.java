@@ -30,4 +30,14 @@ public abstract class WitherBossMixin {
 	private Level.ExplosionInteraction historytoggles$spawnExplosion(Level.ExplosionInteraction interaction) {
 		return WorldToggles.isOld(Toggles.WITHER_SPAWN_GRIEFS) ? Level.ExplosionInteraction.TNT : interaction;
 	}
+
+	@org.spongepowered.asm.mixin.injection.Inject(method = "addEffect", at = @org.spongepowered.asm.mixin.injection.At("HEAD"), cancellable = true)
+	private void historytoggles$effects(net.minecraft.world.effect.MobEffectInstance effect, net.minecraft.world.entity.Entity source,
+			org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
+		net.minecraft.world.entity.boss.wither.WitherBoss self = (net.minecraft.world.entity.boss.wither.WitherBoss) (Object) this;
+		if (net.historytoggles.WorldToggles.isOld(net.historytoggles.Toggles.WITHER_TAKES_EFFECTS) && self.canBeAffected(effect)) {
+			self.forceAddEffect(effect, source);
+			cir.setReturnValue(true);
+		}
+	}
 }

@@ -80,7 +80,8 @@
     "MinecartLavaMixin",
     "AbstractFurnaceBlockEntityMixin",
     "SnowGolemMixin",
-    "CampfireBlockMixin"
+    "CampfireBlockMixin",
+    "BlockBehaviourExplosionMixin"
   ],
   "injectors": {
     "defaultRequire": 1
