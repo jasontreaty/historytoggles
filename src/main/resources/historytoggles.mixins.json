@@ -86,7 +86,11 @@
     "DiodeBlockMixin",
     "EndermanMixin",
     "PlayerPeacefulMixin",
-    "PlayerDestroySpeedMixin"
+    "PlayerDestroySpeedMixin",
+    "RedstoneTorchFloatMixin",
+    "FurnaceBucketMixin",
+    "PlayerFluidPushMixin",
+    "AbstractHorseClimbMixin"
   ],
   "injectors": {
     "defaultRequire": 1

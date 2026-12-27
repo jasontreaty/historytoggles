@@ -60,6 +60,10 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String FLOATING_REDSTONE_TORCHES = "mc-5711";
+	public static final String FURNACE_KEEPS_EMPTY_BUCKETS = "mc-7191";
+	public static final String WATER_PUSHES_FLYING_PLAYERS = "mc-195";
+	public static final String HORSES_CLIMB = "mc-13731";
 	public static final String EFFICIENCY_ON_ANY_BLOCK = "mc-2796";
 	public static final String PEACEFUL_SKELETON_ARROWS = "mc-596";
 	public static final String WILD_WOLF_BREEDING = "mc-2498";
@@ -161,6 +165,10 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(FLOATING_REDSTONE_TORCHES, "Redstone torches stay floating when the block they're on is removed, as before 13w01b (1.5).");
+		DESCRIPTIONS.put(FURNACE_KEEPS_EMPTY_BUCKETS, "Hoppers under a furnace can't pull out the empty bucket left from lava fuel, as before 1.5.1.");
+		DESCRIPTIONS.put(WATER_PUSHES_FLYING_PLAYERS, "Flowing water pushes players who are flying, as before 13w04a (1.5).");
+		DESCRIPTIONS.put(HORSES_CLIMB, "Horses can climb ladders and vines, as before 13w22a (1.6).");
 		DESCRIPTIONS.put(EFFICIENCY_ON_ANY_BLOCK, "Efficiency speeds up mining every block, even ones the tool isn't made for, so an Efficiency pickaxe beats a shovel on dirt, as before 1.4.5.");
 		DESCRIPTIONS.put(PEACEFUL_SKELETON_ARROWS, "Skeleton arrows still hurt you in Peaceful, as before 1.4.5.");
 		DESCRIPTIONS.put(WILD_WOLF_BREEDING, "Wild wolves can be bred with meat and have wild pups, as before 1.4.5.");

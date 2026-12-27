@@ -471,5 +471,14 @@
  "mc-1346": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
  "mc-2458": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
  "mc-161": "Can't come back: this came from old world generation, which would only change newly generated chunks and can't be swapped back in.",
- "mc-734": "Can't come back: this came from old world generation, which would only change newly generated chunks and can't be swapped back in."
+ "mc-734": "Can't come back: this came from old world generation, which would only change newly generated chunks and can't be swapped back in.",
+ "falling_blocks_making_infinite_items_at_high_coo": "Can't come back: this came from the low number precision old versions used for entity positions far from spawn. 26.4.1 tracks positions differently, so it can't happen the same way.",
+ "falling_blocks_making_endless_items_at_high_coor": "Can't come back: this came from the low number precision old versions used for entity positions far from spawn. 26.4.1 tracks positions differently, so it can't happen the same way.",
+ "mc-467": "Can't come back: this happened in the game client (what you see), and the mod only changes how the world behaves.",
+ "mc-1282": "Can't come back: Nether portal exit placement was completely rewritten (1.16 and 1.21), so the old trapdoor case doesn't exist anymore.",
+ "mc-6947": "Can't come back: inventory clicking (number keys) was rewritten many times since 1.4, and the old anvil slot code is gone.",
+ "mc-4433": "Can't come back: spawners store mobs in a newer data format, so a spawner can't hold old falling-sand entity data the way it did in 1.4.",
+ "mc-2987": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
+ "mc-1594": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves.",
+ "mc-10638": "Can't come back: this happened in the game client (what you see, or how your own movement is predicted), and the mod only changes how the world behaves."
 }
