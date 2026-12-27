@@ -60,6 +60,9 @@ public final class Toggles {
 	public static final String CREATIVE_NO_EXPLOSION_PUSH = "mc-79604";
 	public static final String BOAT_UNDEAD_DONT_BURN = "mc-90272";
 	public static final String MAGMA_SPAWNS = "mc-102835";
+	public static final String EFFICIENCY_ON_ANY_BLOCK = "mc-2796";
+	public static final String PEACEFUL_SKELETON_ARROWS = "mc-596";
+	public static final String WILD_WOLF_BREEDING = "mc-2498";
 	public static final String REPEATERS_IGNORE_SHORT_PULSES = "mc-2304";
 	public static final String BURNING_ENDERMEN_STAY = "mc-498";
 	public static final String TIPPED_ARROWS_KEEP_EFFECT = "mc-118890";
@@ -158,6 +161,9 @@ public final class Toggles {
 		DESCRIPTIONS.put(CREATIVE_NO_EXPLOSION_PUSH, "Explosions don't push players in Creative, as before 16w02a.");
 		DESCRIPTIONS.put(BOAT_UNDEAD_DONT_BURN, "Zombies, skeletons and other undead don't burn in sunlight while riding a boat, as before 16w04a.");
 		DESCRIPTIONS.put(MAGMA_SPAWNS, "All hostile mobs can spawn on magma blocks, as before 1.10-pre2.");
+		DESCRIPTIONS.put(EFFICIENCY_ON_ANY_BLOCK, "Efficiency speeds up mining every block, even ones the tool isn't made for, so an Efficiency pickaxe beats a shovel on dirt, as before 1.4.5.");
+		DESCRIPTIONS.put(PEACEFUL_SKELETON_ARROWS, "Skeleton arrows still hurt you in Peaceful, as before 1.4.5.");
+		DESCRIPTIONS.put(WILD_WOLF_BREEDING, "Wild wolves can be bred with meat and have wild pups, as before 1.4.5.");
 		DESCRIPTIONS.put(REPEATERS_IGNORE_SHORT_PULSES, "Repeaters set above 1 tick ignore pulses shorter than their delay instead of stretching them, as before 1.4.4.");
 		DESCRIPTIONS.put(BURNING_ENDERMEN_STAY, "Endermen don't teleport away when hurt by fire, as before 12w49a (1.4.6).");
 		DESCRIPTIONS.put(TIPPED_ARROWS_KEEP_EFFECT, "Tipped arrows stuck in the ground keep their effect however long they sit there, as before 24w10a (1.20.5).");

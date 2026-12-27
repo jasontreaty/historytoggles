@@ -32,4 +32,25 @@ public abstract class WolfMixin {
 			cir.setReturnValue(true);
 		}
 	}
+
+	@Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
+	private void historytoggles$wildBreedFeed(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+			CallbackInfoReturnable<net.minecraft.world.InteractionResult> cir) {
+		Wolf self = (Wolf) (Object) this;
+		net.minecraft.world.item.ItemStack stack = player.getItemInHand(hand);
+		if (!self.isTame() && !self.isAngry() && self.isFood(stack) && self.getAge() == 0 && self.canFallInLove()
+				&& player instanceof net.minecraft.server.level.ServerPlayer serverPlayer && WorldToggles.isOld(Toggles.WILD_WOLF_BREEDING)) {
+			stack.consume(1, player);
+			self.setInLove(serverPlayer);
+			cir.setReturnValue(net.minecraft.world.InteractionResult.SUCCESS_SERVER);
+		}
+	}
+
+	@Inject(method = "canMate", at = @At("HEAD"), cancellable = true)
+	private void historytoggles$wildMate(net.minecraft.world.entity.animal.Animal partner, CallbackInfoReturnable<Boolean> cir) {
+		Wolf self = (Wolf) (Object) this;
+		if (partner != self && !self.isTame() && partner instanceof Wolf other && !other.isTame() && WorldToggles.isOld(Toggles.WILD_WOLF_BREEDING)) {
+			cir.setReturnValue(self.isInLove() && other.isInLove());
+		}
+	}
 }

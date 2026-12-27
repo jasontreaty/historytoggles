@@ -84,7 +84,9 @@
     "BlockBehaviourExplosionMixin",
     "ArrowMixin",
     "DiodeBlockMixin",
-    "EndermanMixin"
+    "EndermanMixin",
+    "PlayerPeacefulMixin",
+    "PlayerDestroySpeedMixin"
   ],
   "injectors": {
     "defaultRequire": 1
